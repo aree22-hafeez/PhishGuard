@@ -1,164 +1,101 @@
-# PhishGuard — Phishing Website Detection Using Machine Learning
-
-PhishGuard is a Chrome extension (Manifest V3) with a Flask back-end. It checks every website you open and labels it **safe**, **suspicious** or **phishing**, and gives the reasons. Detection combines a machine-learning model, trained on the PhiUSIIL Phishing URL Dataset, with rule-based security checks: WHOIS domain age, look-alike brand domains, password forms that send data to another site, and similar.
-
+# PhishGuard - Phishing Website Detection Using Machine Learning
+ 
+PhishGuard is a Chrome extension with a Flask back-end that checks every website the user opens and labels it as **safe**, **suspicious** or **phishing**, along with the reasons. It combines a machine learning model, trained on the PhiUSIIL Phishing URL Dataset, with security rules such as domain age, look-alike brand domains, and password forms that send data to another website.
+ 
+## Features
+- Checks every page automatically and shows a warning banner on suspicious and phishing pages
+- Toolbar icon colour: green (safe), orange (suspicious), red (phishing)
+- Password Guard: blocks typing or submitting a password on a flagged page
+- Popup with the reasons, a whitelist ("Trust this site") and a link checker
+- Offline rules when the server is not running
+- Server dashboard with model results, recent checks and a live accuracy test
+## Project structure
 ```
 PhishGuard/
-├── extension/          Chrome extension (Manifest V3)
-│   ├── manifest.json
-│   ├── content.js      reads page features, shows the warning banner, Password Guard
-│   ├── background.js   talks to the server, offline fallback, whitelist, icon colour
-│   ├── rules.js        shared helpers + offline rule-based check
-│   ├── popup.html/js/css   toolbar popup (result, reasons, whitelist, link checker)
-│   └── icons/
-├── server/             Flask back-end
-│   ├── app.py          REST API (/api/check, /api/health, /api/info) + dashboard + demo pages
-│   ├── dashboard.html  server dashboard at http://127.0.0.1:5000
-│   ├── detector.py     combines ML model + rules into the final label
-│   ├── models/         trained models, model_info.json, popular_domains.txt, untrusted_hosts.txt, demo_samples.json
-│   └── demo/           harmless local test pages for the class demo
-├── core/               shared Python code (used by training AND the server)
-│   ├── features.py     URL feature extraction, page-feature definitions
-│   └── rules.py        look-alike domains, domain age (RDAP/WHOIS, cached), rule checks
-├── ml/
-│   ├── train.py            trains + compares LR / RF / XGBoost, saves best model
-│   ├── build_allowlist.py  builds the popular-site list from Tranco
-│   ├── evaluate_tranco.py  false-alarm test on popular legitimate sites
-│   ├── evaluate_inner_pages.py  false-alarm test on real inner pages (login pages etc.)
-│   └── live_test.py        live end-to-end test on real legit pages (needs internet)
-├── data/               datasets (download, see step 2) + legit_deep_urls.txt
-├── results/            metrics.json, graphs, Tranco results
-├── tests/              unit tests
-└── docs/               project report (Word)
+├── extension/     Chrome extension (manifest, content script, background worker, popup, offline rules)
+├── server/        Flask API, detector, dashboard, trained models, demo page
+├── core/          feature extraction and security rules (shared by training and server)
+├── ml/            training and evaluation scripts
+├── data/          datasets (not included, see setup)
+├── results/       metrics and graphs
+├── tests/         unit tests
+└── docs/          report and contribution statements
 ```
-
-## How to run (Windows)
-
-### 1. Install Python packages
-Python 3.10 or newer is needed. Open a terminal in the `PhishGuard` folder (in VS Code: *Terminal → New Terminal*):
-
-```bash
+ 
+## Setup
+1. Install Python (3.10 or newer) and create a virtual environment:
+```
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 ```
-
-### 2. Download the datasets into `data/`
-* **PhiUSIIL**: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset. Unzip it and save the CSV as `data/PhiUSIIL_Phishing_URL_Dataset.csv`.
-* **Tranco top-1M**: https://tranco-list.eu/. Unzip it and save the CSV as `data/top-1m.csv`.
-
-The datasets are not in the repository because of their size.
-
-### 3. Train the models (about 5–10 minutes on a normal laptop CPU, no GPU needed)
-```bash
+2. Download the datasets and put them in the `data/` folder:
+   - PhiUSIIL: https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset, saved as `data/PhiUSIIL_Phishing_URL_Dataset.csv`
+   - Tranco top 1M: https://tranco-list.eu/, saved as `data/top-1m.csv`
+3. Train the models and build the popular-site list:
+```
 python ml/train.py
 python ml/build_allowlist.py
 ```
-`build_allowlist.py` builds the popular-site list from the Tranco top 10,000. It leaves out platforms where anyone can publish pages: phishing spread over many user subdomains in the training data (e.g. `pantheonsite.io`) removes the whole domain, and phishing concentrated on one host (e.g. `docs.google.com`, `bit.ly`) marks only that host as untrusted.
-This trains Logistic Regression, Random Forest and XGBoost with 5-fold cross-validation, prints the comparison table, saves the best model to `server/models/`, and saves graphs to `results/`.
-
-* The **main model** (URL + page features) is the one with the highest cross-validation F1. The test set is only used to report results, never to choose the model.
-* The **URL-only model**, used when no page is available (for example the popup's link checker), is chosen separately. It is the model with the fewest false alarms on Tranco validation sites (ranks 20,001–30,000), among the models whose cross-validation F1 is within 0.01 of the best.
-
-Optional evaluations:
-```bash
-python ml/evaluate_tranco.py     # false alarms on popular legit sites (~8 min)
-python ml/evaluate_inner_pages.py # false alarms on 107 real inner pages
-python ml/live_test.py --top 100 # downloads 100 real home pages + 107 real inner pages, runs the full system
+4. Run the tests (optional):
+```
 python -m unittest discover tests
 ```
-
-### 4. Start the server
-```bash
+ 
+## How to run
+1. Start the server and keep the terminal open:
+```
 python server/app.py
 ```
-It listens on `http://127.0.0.1:5000` and is only reachable from your own computer. Keep this terminal open while browsing.
-
-Open **`http://127.0.0.1:5000`** in Chrome to see the **server dashboard**. It shows:
-* the selected model and its accuracy
-* the comparison of the three models
-* a link checker
-* the last 20 checks, which update live as you browse with the extension. Only domains are kept, in memory, never on disk.
-
-### 5. Load the extension in Chrome
-1. Open `chrome://extensions`.
-2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and select the `PhishGuard/extension` folder.
-4. Pin the PhishGuard shield to the toolbar.
-
-Now browse normally. The shield turns **green** (safe), **orange** (suspicious) or **red** (phishing). Click it to see the reasons. If the server is not running, the extension still works with its offline rules.
-
-**Password Guard:** on a page flagged as phishing or suspicious, PhishGuard blocks typing into password fields and blocks submitting a form that contains a password. It shows a dialog with "Leave this site" and "I understand the risk, let me continue". The banner only warns; the guard stops the password from being sent.
-
-## Demo for the evaluation
-
-1. **Fake login page**: open `http://127.0.0.1:5000/demo/fake-login.html`. You get a red banner with these reasons: password sent to another domain, password over HTTP, hidden iframe, and the ML model score. Click the password box and try to type: **Password Guard** blocks it. Pressing "Verify" is blocked too.
-2. **Check a link without opening it** (popup or dashboard):
-
-   | Expected | Example links |
-   |---|---|
-   | 🟢 safe | `https://github.com/login`, `https://www.wikipedia.org`, `https://flex-student.nu.edu.pk/Login` |
-   | 🟠 suspicious | `https://cheap-deals-online.store`, `https://student-portal-login.net` |
-   | 🔴 phishing | `http://paypa1-account-verify.com/login`, `https://login-microsoft-office.web.app`, `https://secure-netflix-billing.xyz/update` |
-3. **Look-alike domain on a real page** (optional, needs admin rights):
-   * Open Notepad as Administrator.
-   * Edit `C:\Windows\System32\drivers\etc\hosts` and add the line `127.0.0.1 paypa1-account-verify.com`.
-   * Open `http://paypa1-account-verify.com:5000/demo/fake-login.html`. It is flagged as a typosquatted PayPal domain.
-   * Remove the line after the demo.
-4. **Whitelist**: on any warning, click **Trust this site**. The site turns green and appears in the popup's trusted list.
-5. **Offline fallback**: stop the server (Ctrl+C) and reload the fake page. It is still flagged, and the banner says "Offline rules".
-6. **Real sites**: open google.com, github.com/login or flex-student.nu.edu.pk. They should be green.
-7. **Dashboard**: keep `http://127.0.0.1:5000` open in a second window. Every page you visit appears under "Recent checks" with its result.
-8. **Live accuracy on real phishing (safe)**: on the dashboard, click **"Test 20 random unseen pages"**. PhishGuard checks 10 real phishing and 10 legitimate pages from the held-out test set, using their saved page features, and shows a score such as "20 / 20 correct". No phishing site is opened.
-
-## How PhishGuard decides
-
-For every page, the server combines four things:
-
-1. **ML model:** XGBoost/Random Forest on 34 features (13 from the registered domain, 21 from the page). It gives a phishing probability *p*.
-2. **Security rules:**
-   * **Strong:** look-alike/typosquatted brand domain, brand name in a subdomain, raw public IP address, punycode, password form sending data to another site, password asked over HTTP, domain younger than 30 days.
-   * **Weak:** '@' in the URL, many subdomains, abused TLD, free hosting, very long URL, login-type words, hidden iframes, mostly external or empty links, domain younger than 180 days.
-3. **Domain age:** RDAP over HTTPS, falling back to WHOIS. Cached for 24 h, with a 4-second limit.
-4. **Popular-site list:** Tranco top 10k, minus abused platforms and hosts.
-
-| Condition | Label |
-|---|---|
-| Domain in the user's whitelist | trusted (never sent to the server) |
-| Popular site | safe, or suspicious if a strong rule fires |
-| *p* ≥ 0.85 and the domain is not older than 1 year, OR *p* ≥ 0.5 + a strong rule, OR 2+ strong rules | **phishing** |
-| *p* ≥ 0.5, OR 1 strong rule, OR 2+ weak rules on a domain younger than 1 year | **suspicious** |
-| otherwise | **safe** |
-
-On a phishing or suspicious page, **Password Guard** blocks password typing and submission until the user accepts the risk. If the server is unreachable, the extension uses its own offline copy of the rules (`extension/rules.js`).
-
-## Known limitations
-* PhiUSIIL has strong biases: every legitimate URL is a `www.` home page, and many phishing pages were already taken down when crawled. For that reason the model uses no path or subdomain features, and the system is also tested on real inner pages and Tranco sites (see `results/` and the report).
-* Phishing on a trusted host of a popular site (for example `storage.cloud.google.com`) is caught only by the strong rules.
-* Only the top-level page is analysed. A login form inside a cross-site iframe, or a password sent with JavaScript `fetch()` instead of a form, is not seen by Password Guard.
-* The look-alike check covers 35 brands.
-* The server is a single-user local prototype (Flask development server).
-
-## API
-
-`POST /api/check`
-```json
-{ "url": "https://example.com/login", "page_features": { "has_password_field": 1, "num_self_refs": 12, "...": 0 } }
-```
-`page_features` is optional; without it, the URL-only model is used. Response:
-```json
-{ "label": "phishing", "phishing_probability": 0.97, "reasons": ["..."], "model": "Random Forest",
-  "domain": "example.com", "domain_age_days": 3, "popular_site": false, "time_ms": 31.2 }
-```
-
-## Settings
-* `PHISHGUARD_NO_WHOIS=1` turns off domain-age lookups (RDAP and WHOIS), for example when offline.
-* `PHISHGUARD_PORT` changes the port. If you change it, also change `host_permissions` in `manifest.json` and `DEFAULT_SERVER` in `background.js`.
-
+2. Open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and select the `extension` folder.
+3. Browse normally. Click the PhishGuard icon to see the result and reasons.
+4. The dashboard is at `http://127.0.0.1:5000`.
+## Demo
+- Phishing page: open `http://127.0.0.1:5000/demo/fake-login.html`. A red banner appears. Typing in the password box or pressing Verify is blocked by Password Guard.
+- Safe pages: google.com, github.com/login, www.nu.edu.pk.
+- Link checker (popup or dashboard):
+  - safe: `https://github.com/login`
+  - suspicious: `https://cheap-deals-online.store`
+  - phishing: `http://paypa1-account-verify.com/login`, `https://login-microsoft-office.web.app`
+  These example domains are made up and are only for the link checker, not for opening in the browser.
+- Offline mode: stop the server and reload the demo page. It is still flagged using the offline rules.
+- Dashboard: click "Test 20 random unseen pages" to check real phishing and legitimate pages from the test set, without opening them.
+## How it works
+1. The extension reads features from the open page, for example password fields, form targets and links.
+2. It sends the URL and page features to the local server.
+3. The server runs the ML model (34 features) and the security rules, checks the domain age, and checks the popular-site list (Tranco top 10k).
+4. The server combines these into a final label:
+   - **phishing**: model score ≥ 0.85 on a domain younger than 1 year, or score ≥ 0.5 with a strong rule, or 2 strong rules
+   - **suspicious**: score ≥ 0.5, or 1 strong rule, or 2 weak rules on a new domain
+   - **safe**: otherwise
+5. The extension shows the result and turns on Password Guard if needed.
+Strong rules: look-alike brand domain, raw IP address, punycode, password form sending data to another site, password over HTTP, domain younger than 30 days.
+Weak rules: very long URL, login-type words, many subdomains, abused TLD, free hosting, hidden iframes, mostly external or empty links.
+ 
+## Results
+Test set: 47,074 pages that were not used for training.
+ 
+| Model | Accuracy | Precision | Recall | F1 | False positive rate |
+|---|---|---|---|---|---|
+| Logistic Regression | 99.27% | 99.05% | 99.25% | 0.9915 | 0.71% |
+| Random Forest | 99.74% | 99.77% | 99.63% | 0.9970 | 0.17% |
+| XGBoost (selected) | 99.76% | 99.78% | 99.66% | 0.9972 | 0.16% |
+ 
+Tests on real legitimate websites:
+- Tranco sites ranked 10,001-20,000: 0.70% labelled phishing
+- 107 real inner pages (login pages, articles): 0 warnings
+While working on the project we found that every legitimate URL in PhiUSIIL is a home page (`https://www.site.com`). A model using URL path features scored 0.98 F1 on the test set but flagged 98% of real inner pages as phishing. So our model only uses features of the main domain and the page content.
+ 
+## Limitations
+- The dataset has biases, so the test accuracy is higher than real-world accuracy.
+- Phishing hosted on trusted parts of popular sites is only caught by the strong rules.
+- Only the main page is checked, not iframes. Passwords sent with JavaScript instead of a form are not blocked.
+- The look-alike check covers 35 brands.
+- The server runs locally for one user.
 ## References
-1. Prasad, A., & Chandra, S. (2023). PhiUSIIL Phishing URL Dataset. Mendeley Data / UCI. https://doi.org/10.17632/shwpxscxy2.2
-2. Prasad, A., & Chandra, S. (2023). PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning. *Computers & Security*, 103545.
-3. Tranco top-sites list. https://tranco-list.eu/
+1. Prasad, A., & Chandra, S. (2023). PhiUSIIL Phishing URL Dataset. UCI Machine Learning Repository.
+2. Prasad, A., & Chandra, S. (2023). PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning. Computers & Security.
+3. Tranco top sites list. https://tranco-list.eu/
 
 ## Contributors
 **Areej Hafeez (23L-0983)** 
