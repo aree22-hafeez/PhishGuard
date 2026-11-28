@@ -1,8 +1,5 @@
 # PhishGuard — Phishing Website Detection Using Machine Learning
 
-CS3002 Information Security (Fall 2026) — Term Project
-**Aima Aftab (23L-0536)** and **Areej Hafeez (23L-0983)**, BCS-7K, FAST-NUCES Lahore
-
 PhishGuard is a Chrome extension (Manifest V3) with a Flask back-end. It checks every website you open and labels it **safe**, **suspicious** or **phishing**, and gives the reasons. Detection combines a machine-learning model, trained on the PhiUSIIL Phishing URL Dataset, with rule-based security checks: WHOIS domain age, look-alike brand domains, password forms that send data to another site, and similar.
 
 ```
@@ -162,3 +159,7 @@ On a phishing or suspicious page, **Password Guard** blocks password typing and 
 1. Prasad, A., & Chandra, S. (2023). PhiUSIIL Phishing URL Dataset. Mendeley Data / UCI. https://doi.org/10.17632/shwpxscxy2.2
 2. Prasad, A., & Chandra, S. (2023). PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning. *Computers & Security*, 103545.
 3. Tranco top-sites list. https://tranco-list.eu/
+
+## Contributors
+**Areej Hafeez (23L-0983)** 
+**Aima Aftab (23L-0536)**
