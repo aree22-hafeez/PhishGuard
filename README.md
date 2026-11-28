@@ -60,17 +60,26 @@ python server/app.py
   These example domains are made up and are only for the link checker, not for opening in the browser.
 - Offline mode: stop the server and reload the demo page. It is still flagged using the offline rules.
 - Dashboard: click "Test 20 random unseen pages" to check real phishing and legitimate pages from the test set, without opening them.
-## How it works
-1. The extension reads features from the open page, for example password fields, form targets and links.
-2. It sends the URL and page features to the local server.
-3. The server runs the ML model (34 features) and the security rules, checks the domain age, and checks the popular-site list (Tranco top 10k).
-4. The server combines these into a final label:
-   - **phishing**: model score ≥ 0.85 on a domain younger than 1 year, or score ≥ 0.5 with a strong rule, or 2 strong rules
-   - **suspicious**: score ≥ 0.5, or 1 strong rule, or 2 weak rules on a new domain
-   - **safe**: otherwise
-5. The extension shows the result and turns on Password Guard if needed.
-Strong rules: look-alike brand domain, raw IP address, punycode, password form sending data to another site, password over HTTP, domain younger than 30 days.
-Weak rules: very long URL, login-type words, many subdomains, abused TLD, free hosting, hidden iframes, mostly external or empty links.
+## Demo for the evaluation
+ 
+1. **Fake login page**: open `http://127.0.0.1:5000/demo/fake-login.html`. You get a red banner with these reasons: password sent to another domain, password over HTTP, hidden iframe, and the ML model score. Click the password box and try to type: **Password Guard** blocks it. Pressing "Verify" is blocked too.
+2. **Check a link without opening it** (popup or dashboard):
+   | Expected | Example links |
+   |---|---|
+   | 🟢 safe | `https://github.com/login`, `https://www.wikipedia.org`, `https://www.nu.edu.pk` |
+   | 🟠 suspicious | `https://cheap-deals-online.store`, `https://student-portal-login.net` |
+   | 🔴 phishing | `http://paypa1-account-verify.com/login`, `https://login-microsoft-office.web.app`, `https://secure-netflix-billing.xyz/update` |
+   The suspicious and phishing examples are made-up domains for the link checker only; do not type them into the address bar. To test real, current phishing links safely, copy them from https://openphish.com into the link checker without opening them.
+3. **Look-alike domain on a real page** (optional, needs admin rights):
+   * Open Notepad as Administrator.
+   * Edit `C:\Windows\System32\drivers\etc\hosts` and add the line `127.0.0.1 paypa1-account-verify.com`.
+   * Open `http://paypa1-account-verify.com:5000/demo/fake-login.html`. It is flagged as a typosquatted PayPal domain.
+   * Remove the line after the demo.
+4. **Whitelist**: on any warning, click **Trust this site**. The site turns green and appears in the popup's trusted list.
+5. **Offline fallback**: stop the server (Ctrl+C) and reload the fake page. It is still flagged, and the banner says "Offline rules".
+6. **Real sites**: open google.com, github.com/login or www.nu.edu.pk. They should be green.
+7. **Dashboard**: keep `http://127.0.0.1:5000` open in a second window. Every page you visit appears under "Recent checks" with its result.
+8. **Live accuracy on real phishing (safe)**: on the dashboard, click **"Test 20 random unseen pages"**. PhishGuard checks 10 real phishing and 10 legitimate pages from the held-out test set, using their saved page features, and shows a score such as "20 / 20 correct". No phishing site is opened.
  
 ## Results
 Test set: 47,074 pages that were not used for training.
