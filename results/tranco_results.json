@@ -1,0 +1,20 @@
+{
+  "A_model_only_top_sites": {
+    "sites_tested": 8650,
+    "safe": 8323,
+    "suspicious": 0,
+    "phishing": 327,
+    "false_alarm_rate_phishing": 0.03780346820809249,
+    "false_alarm_rate_any_warning": 0.03780346820809249,
+    "avg_ms_per_url": 18.94646769941978
+  },
+  "B_full_pipeline_next_sites": {
+    "sites_tested": 8620,
+    "safe": 8294,
+    "suspicious": 266,
+    "phishing": 60,
+    "false_alarm_rate_phishing": 0.0069605568445475635,
+    "false_alarm_rate_any_warning": 0.03781902552204176,
+    "avg_ms_per_url": 17.794039257542227
+  }
+}

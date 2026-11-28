@@ -1,0 +1,34 @@
+body { width: 360px; margin: 0; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d1f; background: #f3f4f6; }
+header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #1f2a44; color: #fff; }
+header img { width: 22px; height: 22px; }
+h1 { font-size: 16px; margin: 0; flex: 1; }
+h2 { font-size: 13px; margin: 0 0 8px; color: #444; }
+.server { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #555; }
+.server.on { background: #2e7d32; }
+.server.off { background: #b3261e; }
+.card { background: #fff; margin: 10px; padding: 12px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+#status { border-left: 6px solid #999; }
+#status.safe, #status.trusted { border-color: #2e7d32; }
+#status.suspicious { border-color: #e69100; }
+#status.phishing { border-color: #b3261e; }
+.label { font-size: 17px; font-weight: 700; }
+.safe .label, .trusted .label { color: #2e7d32; }
+.suspicious .label { color: #b26a00; }
+.phishing .label { color: #b3261e; }
+.domain { color: #555; word-break: break-all; }
+.prob { margin-top: 4px; font-weight: 600; }
+ul { margin: 6px 0; padding-left: 18px; }
+.source { font-size: 11px; color: #777; }
+button { font: inherit; border: 0; border-radius: 6px; padding: 6px 10px; background: #1f2a44; color: #fff; cursor: pointer; margin-top: 6px; }
+button.small { padding: 2px 8px; font-size: 11px; background: #ddd; color: #222; margin: 0 0 0 6px; }
+form { display: flex; gap: 6px; }
+form input { flex: 1; padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+form button { margin: 0; }
+#linkResult { margin-top: 8px; }
+#whitelist li { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.hidden { display: none; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-weight: 600; }
+.pill.safe, .pill.trusted { background: #2e7d32; }
+.pill.suspicious { background: #e69100; }
+.pill.phishing { background: #b3261e; }
+.pill.unknown { background: #777; }

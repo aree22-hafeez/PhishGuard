@@ -1,0 +1,251 @@
+{
+  "selected_model": "XGBoost",
+  "selection_rule": "highest 5-fold cross-validation F1 (test set used only for reporting)",
+  "cv_f1": {
+    "Logistic Regression": 0.9906597465317695,
+    "Random Forest": 0.9955662374670258,
+    "XGBoost": 0.9962107447869141
+  },
+  "url_only_model": "Random Forest",
+  "url_only_selection_rule": "lowest false-alarm rate on Tranco validation sites (ranks 20,001-30,000) among models whose cross-validation F1 is within 0.02 of the best",
+  "url_only_candidates": {
+    "Logistic Regression": {
+      "cv_f1": 0.8509801531197513,
+      "tranco_validation_fpr": 0.020229885057471263
+    },
+    "Random Forest": {
+      "cv_f1": 0.8868024605011081,
+      "tranco_validation_fpr": 0.03885057471264368
+    },
+    "XGBoost": {
+      "cv_f1": 0.8971998190002674,
+      "tranco_validation_fpr": 0.05137931034482759
+    }
+  },
+  "dataset_rows": 235370,
+  "train_rows": 188296,
+  "test_rows": 47074,
+  "features": [
+    "domain_length",
+    "num_hyphens_domain",
+    "num_digits_domain",
+    "digit_ratio_domain",
+    "domain_entropy",
+    "suspicious_words_domain",
+    "tld_length",
+    "suspicious_tld",
+    "is_free_hosting",
+    "has_ip",
+    "has_port",
+    "has_punycode",
+    "is_https",
+    "has_password_field",
+    "has_external_form_submit",
+    "has_hidden_fields",
+    "has_submit_button",
+    "num_iframes",
+    "num_external_refs",
+    "num_self_refs",
+    "num_empty_refs",
+    "has_title",
+    "has_favicon",
+    "has_description",
+    "has_copyright",
+    "has_social_links",
+    "num_images",
+    "num_css",
+    "num_js",
+    "mentions_bank",
+    "mentions_pay",
+    "mentions_crypto",
+    "external_ref_ratio",
+    "self_ref_ratio"
+  ],
+  "url_features": [
+    "domain_length",
+    "num_hyphens_domain",
+    "num_digits_domain",
+    "digit_ratio_domain",
+    "domain_entropy",
+    "suspicious_words_domain",
+    "tld_length",
+    "suspicious_tld",
+    "is_free_hosting",
+    "has_ip",
+    "has_port",
+    "has_punycode",
+    "is_https"
+  ],
+  "results": {
+    "Logistic Regression": {
+      "accuracy": 0.9927135998640438,
+      "precision": 0.9904690990320179,
+      "recall": 0.9924890569040987,
+      "f1": 0.9914780491440781,
+      "fpr": 0.007119021134593994,
+      "roc_auc": 0.9995687718635067,
+      "tp": 19953,
+      "fp": 192,
+      "tn": 26778,
+      "fn": 151,
+      "batch_ms_per_sample": 0.0009439584483097475,
+      "single_page_ms": 1.717388000106439,
+      "cv_f1": 0.9906597465317695
+    },
+    "Random Forest": {
+      "accuracy": 0.9974295789607851,
+      "precision": 0.9977085927770859,
+      "recall": 0.9962693991245524,
+      "f1": 0.996988476567361,
+      "fpr": 0.0017055988134964777,
+      "roc_auc": 0.9998045867827674,
+      "tp": 20029,
+      "fp": 46,
+      "tn": 26924,
+      "fn": 75,
+      "batch_ms_per_sample": 0.005286752772224498,
+      "single_page_ms": 21.099633999401703,
+      "cv_f1": 0.9955662374670258
+    },
+    "XGBoost": {
+      "accuracy": 0.9976207673025449,
+      "precision": 0.9978087649402391,
+      "recall": 0.9966175885395941,
+      "f1": 0.9972128210232929,
+      "fpr": 0.001631442343344457,
+      "roc_auc": 0.9999387777550065,
+      "tp": 20036,
+      "fp": 44,
+      "tn": 26926,
+      "fn": 68,
+      "batch_ms_per_sample": 0.0023737710835277214,
+      "single_page_ms": 4.664332000538707,
+      "cv_f1": 0.9962107447869141
+    }
+  },
+  "url_only_results": {
+    "accuracy": 0.9195521944173004,
+    "precision": 0.9781398347301178,
+    "recall": 0.830183048149622,
+    "f1": 0.8981085371431646,
+    "fpr": 0.013830181683351872,
+    "roc_auc": 0.945082553480522,
+    "tp": 16690,
+    "fp": 373,
+    "tn": 26597,
+    "fn": 3414,
+    "batch_ms_per_sample": 0.004354087181401439,
+    "single_page_ms": 25.806467999937013
+  },
+  "best_params": {
+    "Logistic Regression": {
+      "clf__class_weight": null,
+      "clf__C": 10
+    },
+    "Random Forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 1,
+      "max_features": 0.3,
+      "max_depth": 30
+    },
+    "XGBoost": {
+      "subsample": 0.8,
+      "n_estimators": 400,
+      "max_depth": 8,
+      "learning_rate": 0.05,
+      "colsample_bytree": 0.7
+    }
+  },
+  "url_only_real_inner_pages_flagged": 0.009345794392523364,
+  "path_bias_experiment": {
+    "registered-domain features (used)": {
+      "test_f1": 0.9022153911384354,
+      "test_fpr": 0.02258064516129032,
+      "real_inner_pages_flagged": 0.102803738317757
+    },
+    "+ subdomain features (rejected)": {
+      "test_f1": 0.9430794115381653,
+      "test_fpr": 0.017760474601408973,
+      "real_inner_pages_flagged": 0.14953271028037382
+    },
+    "+ subdomain + path features (rejected)": {
+      "test_f1": 0.9843055520679005,
+      "test_fpr": 0.004449388209121246,
+      "real_inner_pages_flagged": 0.9813084112149533
+    }
+  },
+  "leakage_check_top10": {
+    "num_external_refs": 0.9612949823681862,
+    "num_self_refs": 0.94925011683732,
+    "num_images": 0.9438118706717084,
+    "num_js": 0.9340825083910439,
+    "num_css": 0.9056591749160896,
+    "external_ref_ratio": 0.9044483154182776,
+    "self_ref_ratio": 0.9004970896885754,
+    "has_social_links": 0.8820155499851298,
+    "has_copyright": 0.8683986914220164,
+    "has_description": 0.8315418277605472
+  },
+  "top_features": [
+    [
+      "num_external_refs",
+      0.380332350730896
+    ],
+    [
+      "num_self_refs",
+      0.26242056488990784
+    ],
+    [
+      "has_social_links",
+      0.10073275119066238
+    ],
+    [
+      "is_https",
+      0.06643754243850708
+    ],
+    [
+      "has_description",
+      0.03039317950606346
+    ],
+    [
+      "is_free_hosting",
+      0.026858389377593994
+    ],
+    [
+      "num_images",
+      0.025902116671204567
+    ],
+    [
+      "has_copyright",
+      0.01651451550424099
+    ],
+    [
+      "num_js",
+      0.016500765457749367
+    ],
+    [
+      "num_digits_domain",
+      0.012374570593237877
+    ],
+    [
+      "has_password_field",
+      0.008812768384814262
+    ],
+    [
+      "has_title",
+      0.005321749951690435
+    ],
+    [
+      "external_ref_ratio",
+      0.0048283059149980545
+    ],
+    [
+      "suspicious_tld",
+      0.0047931126318871975
+    ],
+    [
+      "self_ref_ratio",
+      0.004311134107410908
+    ]
+  ]
+}

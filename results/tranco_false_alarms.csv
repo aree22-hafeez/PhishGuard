@@ -1,0 +1,327 @@
+rank,domain,label,prob,reasons
+10028,xn--69-6tia3cb.net,phishing,0.7635,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 76% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits"
+10044,betproexch.live,phishing,0.8656,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing | The domain name has an unusual mix of characters
+10080,vi-vo.link,suspicious,0.8315,Uses a top-level domain that is often abused for phishing | Machine learning model: 83% likely to be phishing | The domain name contains several hyphens
+10084,xn--88-lqix0ea5a7kua2b8lc3gd.com,phishing,0.8915,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 89% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits"
+10133,visdeyk-ink.click,phishing,0.8811,Uses a top-level domain that is often abused for phishing | Machine learning model: 88% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+10145,news-cdn.site,suspicious,0.5406,Machine learning model: 54% likely to be phishing | The domain name contains several hyphens
+10151,b2t.online,suspicious,0.5131,Machine learning model: 51% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+10155,d2t.live,phishing,0.9637,Uses a top-level domain that is often abused for phishing | Machine learning model: 96% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+10160,gece.az,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+10193,zplaybet.xyz,phishing,0.8749,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+10194,trs-dns.org,suspicious,0.5508,Machine learning model: 55% likely to be phishing | The domain name contains several hyphens
+10243,uqam.ca,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+10284,omny.fm,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+10293,pfcloud.top,suspicious,0.8319,Uses a top-level domain that is often abused for phishing | Machine learning model: 83% likely to be phishing
+10301,mv-video.cloud,suspicious,0.5631,Machine learning model: 56% likely to be phishing | The domain name has an unusual mix of characters | The domain name contains several hyphens
+10304,time.is,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+10309,cdn-net.com,suspicious,0.5508,Machine learning model: 55% likely to be phishing | The domain name contains several hyphens
+10344,mine.nu,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+10512,doceree.com,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+10513,n0c.com,suspicious,0.7022,Machine learning model: 70% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+10517,w3n7z2qt.top,phishing,0.8522,Uses a top-level domain that is often abused for phishing | Machine learning model: 85% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+10519,veed.io,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+10537,lunamedia.live,suspicious,0.7577,Uses a top-level domain that is often abused for phishing | Machine learning model: 76% likely to be phishing
+10558,go.link,phishing,0.8504,Uses a top-level domain that is often abused for phishing | Machine learning model: 85% likely to be phishing
+10664,f6.security,suspicious,0.5499,Machine learning model: 55% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+10679,nexcess.net,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+10690,dmitriy-mevedev-tor.top,phishing,0.8852,Uses a top-level domain that is often abused for phishing | Machine learning model: 89% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+10691,browser-intake-us3-datadoghq.com,suspicious,0.7979,Machine learning model: 80% likely to be phishing | The domain name has an unusual mix of characters | The domain name contains digits | The domain name is unusually long
+10715,nc0.co,suspicious,0.6012,Machine learning model: 60% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+10719,packetsdk.xyz,suspicious,0.7697,Uses a top-level domain that is often abused for phishing | Machine learning model: 77% likely to be phishing | The domain name has an unusual mix of characters
+10743,nothingtech.link,suspicious,0.8114,Uses a top-level domain that is often abused for phishing | Machine learning model: 81% likely to be phishing
+10745,ebay.es,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+10811,yomeno.xyz,phishing,0.889,Uses a top-level domain that is often abused for phishing | Machine learning model: 89% likely to be phishing
+10817,googl.com,suspicious,0.1046,Domain looks like a misspelling of 'google' but is not its official website
+10874,7tv.app,suspicious,0.7022,Machine learning model: 70% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+10875,bbox.fr,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+10910,ufrj.br,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+11006,toss.im,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+11024,lodz.pl,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+11031,anwb.nl,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+11081,keenetic.link,suspicious,0.6488,Uses a top-level domain that is often abused for phishing | Machine learning model: 65% likely to be phishing
+11083,amazon.work,phishing,0.8641,Uses the brand name 'amazon' but is not hosted on amazon's official domain | Uses a top-level domain that is often abused for phishing | Machine learning model: 86% likely to be phishing
+11117,elte.hu,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+11130,wiwo.de,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+11141,canva.link,suspicious,0.7677,Uses a top-level domain that is often abused for phishing | Machine learning model: 77% likely to be phishing
+11142,stripchat.mov,suspicious,0.7697,Uses a top-level domain that is often abused for phishing | Machine learning model: 77% likely to be phishing | The domain name has an unusual mix of characters
+11149,google.cf,phishing,0.7937,Uses the brand name 'google' but is not hosted on google's official domain | Uses a top-level domain that is often abused for phishing | Machine learning model: 79% likely to be phishing
+11151,huk-coburg.cloud,suspicious,0.586,Machine learning model: 59% likely to be phishing | The domain name has an unusual mix of characters | The domain name contains several hyphens
+11176,openvpn.net,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+11194,news-img.site,suspicious,0.5406,Machine learning model: 54% likely to be phishing | The domain name contains several hyphens
+11311,hscoscdn-eu1.net,suspicious,0.523,Machine learning model: 52% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+11317,google.ml,phishing,0.7922,Uses the brand name 'google' but is not hosted on google's official domain | Uses a top-level domain that is often abused for phishing | Machine learning model: 79% likely to be phishing
+11329,google.tk,phishing,0.7937,Uses the brand name 'google' but is not hosted on google's official domain | Uses a top-level domain that is often abused for phishing | Machine learning model: 79% likely to be phishing
+11627,library.link,suspicious,0.7852,Uses a top-level domain that is often abused for phishing | Machine learning model: 79% likely to be phishing
+11679,lit.link,suspicious,0.845,Uses a top-level domain that is often abused for phishing | Machine learning model: 84% likely to be phishing
+11795,google.ga,phishing,0.786,Uses the brand name 'google' but is not hosted on google's official domain | Uses a top-level domain that is often abused for phishing | Machine learning model: 79% likely to be phishing
+11927,vllm.ai,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+11934,wsglb0.info,suspicious,0.5771,Machine learning model: 58% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+11968,summerbeestest.work,suspicious,0.8043,Uses a top-level domain that is often abused for phishing | Machine learning model: 80% likely to be phishing | The domain name is unusually long
+11981,srce.hr,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+12048,aeon.co,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+12121,volcvod.com,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+12270,poco.de,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+12312,frequency.stream,suspicious,0.8092,Uses a top-level domain that is often abused for phishing | Machine learning model: 81% likely to be phishing | The domain name has an unusual mix of characters
+12351,tjk-njk.com,suspicious,0.5508,Machine learning model: 55% likely to be phishing | The domain name contains several hyphens
+12359,trae.ai,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+12374,eu-4-id5-sync.com,suspicious,0.7387,Machine learning model: 74% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+12412,happ.su,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+12432,myds.me,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+12449,pbbl.co,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+12470,99taxis.mobi,suspicious,0.5752,Machine learning model: 58% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+12478,dnsnode.net,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+12529,buffbuff.top,suspicious,0.7932,Uses a top-level domain that is often abused for phishing | Machine learning model: 79% likely to be phishing
+12609,ug.link,phishing,0.8504,Uses a top-level domain that is often abused for phishing | Machine learning model: 85% likely to be phishing
+12639,www-y2mate.com,suspicious,0.66,Machine learning model: 66% likely to be phishing | A large share of the domain name is digits | The domain name contains digits | The domain name contains several hyphens
+12669,12377.cn,suspicious,0.717,Machine learning model: 72% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+12678,m2ip-video.cloud,suspicious,0.6117,Machine learning model: 61% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+12730,ais-idc.com,suspicious,0.5508,Machine learning model: 55% likely to be phishing | The domain name contains several hyphens
+12753,mizulina.top,suspicious,0.811,Uses a top-level domain that is often abused for phishing | Machine learning model: 81% likely to be phishing | The domain name has an unusual mix of characters
+12777,lidl.es,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+12811,thexh.live,suspicious,0.7677,Uses a top-level domain that is often abused for phishing | Machine learning model: 77% likely to be phishing
+12863,erne.co,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+12914,usw-tencentclb.cloud,suspicious,0.5266,Machine learning model: 53% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+12949,eu-3-id5-sync.com,suspicious,0.7387,Machine learning model: 74% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+12964,pangolin-sdk-toutiao1.com,suspicious,0.7579,Machine learning model: 76% likely to be phishing | The domain name has an unusual mix of characters | The domain name contains digits | The domain name is unusually long
+12980,azure-devices-provisioning.net,suspicious,0.5681,Machine learning model: 57% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+12982,vrchat.cloud,suspicious,0.6997,Machine learning model: 70% likely to be phishing | The domain name has an unusual mix of characters
+13007,xcadr.online,suspicious,0.513,Machine learning model: 51% likely to be phishing | The domain name has an unusual mix of characters
+13034,gbitt.info,suspicious,0.6739,Machine learning model: 67% likely to be phishing
+13094,egydead.live,suspicious,0.7925,Uses a top-level domain that is often abused for phishing | Machine learning model: 79% likely to be phishing
+13113,groovinads.com,suspicious,0.5325,Machine learning model: 53% likely to be phishing | The domain name has an unusual mix of characters
+13178,huaweicloud-dns.net,suspicious,0.6833,Machine learning model: 68% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+13198,saasexch.info,suspicious,0.5588,Machine learning model: 56% likely to be phishing | The domain name has an unusual mix of characters
+13217,storage.money,suspicious,0.5059,Machine learning model: 51% likely to be phishing | The domain name has an unusual mix of characters
+13241,tokopediax.com,suspicious,0.5325,Machine learning model: 53% likely to be phishing | The domain name has an unusual mix of characters
+13314,ebalovo.click,suspicious,0.7907,Uses a top-level domain that is often abused for phishing | Machine learning model: 79% likely to be phishing
+13359,10010.com,suspicious,0.5556,Machine learning model: 56% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+13366,porsche.cloud,suspicious,0.5059,Machine learning model: 51% likely to be phishing | The domain name has an unusual mix of characters
+13482,mrud.ir,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+13555,playergo.top,phishing,0.8749,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+13582,xn--6-lve1d0cya6hb2e.com,phishing,0.823,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 82% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits"
+13583,xn--72cz4bf6li4b.net,phishing,0.7781,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 78% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits"
+13584,xn--y3ctaak9bb.com,phishing,0.7849,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 78% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits"
+13672,airliquide.com,suspicious,0.5325,Machine learning model: 53% likely to be phishing | The domain name has an unusual mix of characters
+13680,ngrok-free.app,phishing,0.9337,"Hosted on a free hosting service, common for throwaway phishing pages | Machine learning model: 93% likely to be phishing | The domain name has an unusual mix of characters | The domain name contains several hyphens"
+13703,gama.ir,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+13728,gmgn.ai,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+13746,forgejo.org,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+13753,sfdc.sh,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+13777,nic.xyz,suspicious,0.8359,Uses a top-level domain that is often abused for phishing | Machine learning model: 84% likely to be phishing
+13820,blinklabs.xyz,suspicious,0.8224,Uses a top-level domain that is often abused for phishing | Machine learning model: 82% likely to be phishing | The domain name has an unusual mix of characters
+13822,smart.link,phishing,0.8917,Uses a top-level domain that is often abused for phishing | Machine learning model: 89% likely to be phishing
+13850,8-lives-cat.io,suspicious,0.5442,Machine learning model: 54% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+13865,cococut.net,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+13869,zoon.ru,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+13872,g.cn,suspicious,0.7652,Machine learning model: 77% likely to be phishing
+13881,spbu.ru,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+13893,edna.id,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+13898,sky-vault.top,phishing,0.8737,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing | The domain name has an unusual mix of characters | The domain name contains several hyphens
+14011,levi.in,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+14029,225284.xyz,phishing,0.9749,Uses a top-level domain that is often abused for phishing | Machine learning model: 97% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+14063,almanac.com,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+14131,uned.es,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+14139,yasex.lol,phishing,0.8695,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+14164,rp5.ru,suspicious,0.6012,Machine learning model: 60% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+14188,radiot.space,suspicious,0.6997,Machine learning model: 70% likely to be phishing | The domain name has an unusual mix of characters
+14205,aws-cbc.cloud,suspicious,0.5601,Machine learning model: 56% likely to be phishing | The domain name contains several hyphens
+14236,letu.ru,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+14245,xn--99-3qi1el7gxb7izc.com,phishing,0.8461,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 85% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits"
+14282,anuytzc.xyz,suspicious,0.8319,Uses a top-level domain that is often abused for phishing | Machine learning model: 83% likely to be phishing
+14294,d-53.info,suspicious,0.5944,Machine learning model: 59% likely to be phishing | A large share of the domain name is digits | The domain name contains digits | The domain name contains several hyphens
+14316,rona.ca,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+14339,a2t.art,suspicious,0.6243,Machine learning model: 62% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+14346,cricbet99.blue,suspicious,0.5197,Machine learning model: 52% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+14349,exchbet365.live,suspicious,0.7841,Uses a top-level domain that is often abused for phishing | Machine learning model: 78% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+14353,madhurresult.live,phishing,0.8539,Uses a top-level domain that is often abused for phishing | Machine learning model: 85% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long
+14405,nyaa.vc,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+14476,k-state.edu,suspicious,0.5508,Machine learning model: 55% likely to be phishing | The domain name contains several hyphens
+14488,read.ai,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+14502,tlxbw.xyz,phishing,0.8695,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+14535,fantic.top,phishing,0.8708,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+14549,campaign-archive1.com,suspicious,0.7496,Machine learning model: 75% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+14558,pbapi.xyz,phishing,0.8695,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+14563,t.cn,suspicious,0.7652,Machine learning model: 77% likely to be phishing
+14578,12371.cn,suspicious,0.717,Machine learning model: 72% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+14589,snapp.site,suspicious,0.6739,Machine learning model: 67% likely to be phishing
+14668,dataapi.stream,suspicious,0.7276,Uses a top-level domain that is often abused for phishing | Machine learning model: 73% likely to be phishing
+14678,adkit-advertising.amazon,suspicious,0.552,Machine learning model: 55% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+14681,scssoft.com,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+14727,ufpr.br,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+14747,gazetaprawna.pl,suspicious,0.5146,Machine learning model: 51% likely to be phishing
+14800,adipolo.live,suspicious,0.7852,Uses a top-level domain that is often abused for phishing | Machine learning model: 79% likely to be phishing
+14882,sierraclub.org,suspicious,0.5325,Machine learning model: 53% likely to be phishing | The domain name has an unusual mix of characters
+14902,campaign-archive2.com,suspicious,0.7496,Machine learning model: 75% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+14925,alar.my,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+14983,cybershoke.net,suspicious,0.5325,Machine learning model: 53% likely to be phishing | The domain name has an unusual mix of characters
+15064,coppersurfer.tk,suspicious,0.8222,Uses a top-level domain that is often abused for phishing | Machine learning model: 82% likely to be phishing
+15074,maya.ph,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+15091,oui-0x00199d.com,suspicious,0.64,Machine learning model: 64% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+15126,eeeertwfvsgs.xyz,phishing,0.8849,Uses a top-level domain that is often abused for phishing | Machine learning model: 88% likely to be phishing | The domain name has an unusual mix of characters
+15140,erli.pl,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+15147,12306.cn,suspicious,0.7423,Machine learning model: 74% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+15206,server-k2cz.net,suspicious,0.5345,Machine learning model: 53% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+15218,driftpixel.live,suspicious,0.8152,Uses a top-level domain that is often abused for phishing | Machine learning model: 82% likely to be phishing
+15247,adbeat.xyz,phishing,0.8708,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+15328,jwwb.nl,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+15392,rutor.info,suspicious,0.6739,Machine learning model: 67% likely to be phishing
+15404,wswebcdn.info,suspicious,0.5588,Machine learning model: 56% likely to be phishing | The domain name has an unusual mix of characters
+15423,17173.com,suspicious,0.5881,Machine learning model: 59% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+15455,713mtauburnctcolumbusoh43085.st,suspicious,0.7546,Machine learning model: 75% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+15514,ximxxd.top,phishing,0.8817,Uses a top-level domain that is often abused for phishing | Machine learning model: 88% likely to be phishing
+15525,trustsource.live,suspicious,0.8064,Uses a top-level domain that is often abused for phishing | Machine learning model: 81% likely to be phishing | The domain name has an unusual mix of characters
+15682,wp-royal-themes.com,suspicious,0.5314,Machine learning model: 53% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+15694,toom.de,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+15749,xhclub.live,phishing,0.9217,Uses a top-level domain that is often abused for phishing | Machine learning model: 92% likely to be phishing
+15804,u.gg,suspicious,0.6732,Machine learning model: 67% likely to be phishing
+15835,fhway.live,phishing,0.8917,Uses a top-level domain that is often abused for phishing | Machine learning model: 89% likely to be phishing
+15863,loja.li,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+15885,ukyuh.tech,suspicious,0.6739,Machine learning model: 67% likely to be phishing
+15912,11467.com,suspicious,0.5935,Machine learning model: 59% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+15916,drevvon.click,suspicious,0.7855,Uses a top-level domain that is often abused for phishing | Machine learning model: 79% likely to be phishing | The domain name has an unusual mix of characters
+15969,bbva.es,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+15998,doda.jp,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+16030,h3c.com,suspicious,0.7022,Machine learning model: 70% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+16114,maps.me,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+16121,kyushu-u.ac.jp,suspicious,0.5306,Machine learning model: 53% likely to be phishing | The domain name contains several hyphens
+16230,seon.io,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+16232,2ip.io,suspicious,0.6012,Machine learning model: 60% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+16263,babu88.gold,suspicious,0.5188,Machine learning model: 52% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+16264,cloudcrs.xyz,suspicious,0.811,Uses a top-level domain that is often abused for phishing | Machine learning model: 81% likely to be phishing | The domain name has an unusual mix of characters
+16271,launchdigi-z387t73p-alt61.click,phishing,0.9582,Uses a top-level domain that is often abused for phishing | Machine learning model: 96% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+16273,movieblast.xyz,suspicious,0.7774,Uses a top-level domain that is often abused for phishing | Machine learning model: 78% likely to be phishing | The domain name has an unusual mix of characters
+16274,naga-92.xyz,suspicious,0.8386,Uses a top-level domain that is often abused for phishing | Machine learning model: 84% likely to be phishing | A large share of the domain name is digits | The domain name contains digits | The domain name contains several hyphens
+16279,xn--o3ceye2bd7bd4a.com,phishing,0.7815,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 78% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits"
+16385,axex.ru,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+16406,a.ki,suspicious,0.7652,Machine learning model: 77% likely to be phishing
+16430,klclick.com,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+16443,sh-tencentclb.cloud,suspicious,0.5377,Machine learning model: 54% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+16449,aichi-nagoya2026.org,suspicious,0.5839,Machine learning model: 58% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+16524,arc-cdn.net,suspicious,0.5508,Machine learning model: 55% likely to be phishing | The domain name contains several hyphens
+16652,oulu.fi,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+16693,alpaca.markets,suspicious,0.6555,Machine learning model: 66% likely to be phishing
+16700,ttrk.io,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+16709,locally.com,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+16711,3cx.com,suspicious,0.7022,Machine learning model: 70% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+16781,fow.lol,suspicious,0.8235,Uses a top-level domain that is often abused for phishing | Machine learning model: 82% likely to be phishing
+16782,osirisai.live,suspicious,0.6988,Uses a top-level domain that is often abused for phishing | Machine learning model: 70% likely to be phishing
+16791,shop.pe,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+16808,xgx.mobi,suspicious,0.515,Machine learning model: 51% likely to be phishing
+16865,netskrt.net,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+16880,digital-services.solutions,suspicious,0.507,Machine learning model: 51% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+16919,1xlite-11151.pro,suspicious,0.5955,Machine learning model: 60% likely to be phishing | A large share of the domain name is digits | The domain name contains digits | The domain name contains several hyphens
+16922,fccn.pt,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+16926,ffbbbdc6d3c353211fe2ba39c9f744cd.com,phishing,0.8571,Machine learning model: 86% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+16987,hubspotusercontent-eu1.net,suspicious,0.8113,Machine learning model: 81% likely to be phishing | The domain name has an unusual mix of characters | The domain name contains digits | The domain name is unusually long
+17009,ingaa.xyz,phishing,0.8695,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+17013,i.ua,suspicious,0.7652,Machine learning model: 77% likely to be phishing
+17052,zenno.services,suspicious,0.5176,Machine learning model: 52% likely to be phishing
+17059,square.link,phishing,0.8511,Uses a top-level domain that is often abused for phishing | Machine learning model: 85% likely to be phishing | The domain name has an unusual mix of characters
+17094,qiwa.sa,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+17098,1in8b.life,suspicious,0.66,Machine learning model: 66% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+17235,connected-biking.cloud,suspicious,0.5684,Machine learning model: 57% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+17270,1tamilmv.lease,suspicious,0.6117,Machine learning model: 61% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+17289,mnhn.fr,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+17295,5movierulz.services,suspicious,0.5894,Machine learning model: 59% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+17314,qwerwgsdgs.icu,suspicious,0.8435,Uses a top-level domain that is often abused for phishing | Machine learning model: 84% likely to be phishing | The domain name has an unusual mix of characters
+17320,vidley.space,suspicious,0.6997,Machine learning model: 70% likely to be phishing | The domain name has an unusual mix of characters
+17321,vidoyyo.space,suspicious,0.5059,Machine learning model: 51% likely to be phishing | The domain name has an unusual mix of characters
+17323,x-stream.top,phishing,0.8823,Uses a top-level domain that is often abused for phishing | Machine learning model: 88% likely to be phishing | The domain name has an unusual mix of characters | The domain name contains several hyphens
+17377,1tamilmv.meme,suspicious,0.5789,Machine learning model: 58% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+17389,movierulzwap.xyz,suspicious,0.7346,Uses a top-level domain that is often abused for phishing | Machine learning model: 73% likely to be phishing | The domain name has an unusual mix of characters
+17418,vip555klaim.com,suspicious,0.5061,Machine learning model: 51% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+17422,powr.io,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+17428,netcraze.link,suspicious,0.7477,Uses a top-level domain that is often abused for phishing | Machine learning model: 75% likely to be phishing | The domain name has an unusual mix of characters
+17442,bold.dk,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+17467,case-battle.cfd,phishing,0.9015,Uses a top-level domain that is often abused for phishing | Machine learning model: 90% likely to be phishing | The domain name has an unusual mix of characters | The domain name contains several hyphens
+17472,rusoska.live,suspicious,0.7293,Uses a top-level domain that is often abused for phishing | Machine learning model: 73% likely to be phishing | The domain name has an unusual mix of characters
+17487,shanghai.gov.cn,suspicious,0.5146,Machine learning model: 51% likely to be phishing
+17492,selcuksportshdbd813bd00f.xyz,phishing,0.8935,Uses a top-level domain that is often abused for phishing | Machine learning model: 89% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+17497,1desiremovies.cymru,suspicious,0.6176,Machine learning model: 62% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+17498,7dakalr4.info,suspicious,0.5138,Machine learning model: 51% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+17514,haysex.cam,phishing,0.8708,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+17528,movies4u.clinic,suspicious,0.5629,Machine learning model: 56% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+17529,mp4moviez.direct,suspicious,0.5476,Machine learning model: 55% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+17530,mp4moviez.land,suspicious,0.6213,Machine learning model: 62% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+17546,ppppay.xyz,phishing,0.8675,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+17554,safunozufug.click,phishing,0.8514,Uses a top-level domain that is often abused for phishing | Machine learning model: 85% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long
+17566,trahkino.live,suspicious,0.8015,Uses a top-level domain that is often abused for phishing | Machine learning model: 80% likely to be phishing | The domain name has an unusual mix of characters
+17574,xn--l3caaaa1kg4f.net,phishing,0.7074,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 71% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits"
+17609,abs-cbn.com,suspicious,0.5508,Machine learning model: 55% likely to be phishing | The domain name contains several hyphens
+17717,megaplay.buzz,suspicious,0.7477,Uses a top-level domain that is often abused for phishing | Machine learning model: 75% likely to be phishing | The domain name has an unusual mix of characters
+17723,ss2.us,suspicious,0.5803,Machine learning model: 58% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+17734,browser-update.org,suspicious,0.686,Machine learning model: 69% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+17762,getxh.live,phishing,0.8826,Uses a top-level domain that is often abused for phishing | Machine learning model: 88% likely to be phishing
+17768,xn--l3cl2br0bq7evc0c.com,phishing,0.8017,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 80% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits"
+17769,smct.co,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+17772,tidd.ly,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+17797,siemens.cloud,suspicious,0.5059,Machine learning model: 51% likely to be phishing | The domain name has an unusual mix of characters
+17846,liftyad.xyz,phishing,0.8857,Uses a top-level domain that is often abused for phishing | Machine learning model: 89% likely to be phishing
+17850,x.gd,suspicious,0.7652,Machine learning model: 77% likely to be phishing
+17920,videotube.top,phishing,0.8788,Uses a top-level domain that is often abused for phishing | Machine learning model: 88% likely to be phishing
+18056,exco-pb.com,suspicious,0.5508,Machine learning model: 55% likely to be phishing | The domain name contains several hyphens
+18057,ipma.pt,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+18084,j.mp,suspicious,0.7652,Machine learning model: 77% likely to be phishing
+18129,lucidchart.com,suspicious,0.5325,Machine learning model: 53% likely to be phishing | The domain name has an unusual mix of characters
+18140,pcdn.co,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+18183,alza.sk,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+18330,velvetoak.work,suspicious,0.7577,Uses a top-level domain that is often abused for phishing | Machine learning model: 76% likely to be phishing
+18334,av4us0.cyou,phishing,0.9124,Uses a top-level domain that is often abused for phishing | Machine learning model: 91% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+18341,spain.info,suspicious,0.6739,Machine learning model: 67% likely to be phishing
+18357,300624.com,phishing,0.8769,Machine learning model: 88% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+18438,clayhost.xyz,suspicious,0.811,Uses a top-level domain that is often abused for phishing | Machine learning model: 81% likely to be phishing | The domain name has an unusual mix of characters
+18469,fathom.video,suspicious,0.6997,Machine learning model: 70% likely to be phishing | The domain name has an unusual mix of characters
+18492,sizzling-hot-deluxe-777.com,suspicious,0.6893,Machine learning model: 69% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+18550,favorit.work,suspicious,0.7698,Uses a top-level domain that is often abused for phishing | Machine learning model: 77% likely to be phishing
+18573,com-x.life,suspicious,0.6682,Machine learning model: 67% likely to be phishing | The domain name contains several hyphens
+18587,3ddd.ru,suspicious,0.564,Machine learning model: 56% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+18628,xn--b1aew.xn--p1ai,phishing,0.8363,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 84% likely to be phishing | A large share of the domain name is digits | The domain name contains digits | The domain name is unusually long"
+18650,1x-cricketwin2.com,suspicious,0.6494,Machine learning model: 65% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+18653,tmol.io,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+18673,io9.com,suspicious,0.7022,Machine learning model: 70% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+18678,bmbf.de,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+18796,syndigo.cloud,suspicious,0.5059,Machine learning model: 51% likely to be phishing | The domain name has an unusual mix of characters
+18823,cnolnic.com,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+18844,jakaiplane.com,suspicious,0.5325,Machine learning model: 53% likely to be phishing | The domain name has an unusual mix of characters
+18931,master.live,phishing,0.9217,Uses a top-level domain that is often abused for phishing | Machine learning model: 92% likely to be phishing
+19020,1tamilmv.capital,suspicious,0.5586,Machine learning model: 56% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+19048,feedzai.cloud,suspicious,0.5059,Machine learning model: 51% likely to be phishing | The domain name has an unusual mix of characters
+19097,nike.sk,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19127,joom.ru,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19173,spgo.io,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19185,copper6.live,phishing,0.8862,Uses a top-level domain that is often abused for phishing | Machine learning model: 89% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+19247,infosecurity-magazine.com,suspicious,0.5696,Machine learning model: 57% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+19285,tawitter.com,suspicious,0.1654,Domain looks like a misspelling of 'twitter' but is not its official website
+19341,1tamilmv.style,suspicious,0.6322,Machine learning model: 63% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+19377,clonodes.top,phishing,0.8696,Uses a top-level domain that is often abused for phishing | Machine learning model: 87% likely to be phishing
+19390,monetate-prod.zone,suspicious,0.5503,Machine learning model: 55% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+19399,rule34.world,suspicious,0.5403,Machine learning model: 54% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+19412,driftquill.click,suspicious,0.807,Uses a top-level domain that is often abused for phishing | Machine learning model: 81% likely to be phishing
+19460,dixa.io,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19475,rexporn.pro,suspicious,0.5169,Machine learning model: 52% likely to be phishing
+19477,sitecore-staging.cloud,suspicious,0.6021,Machine learning model: 60% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+19481,hexo.io,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19495,lidl.fr,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19496,paa-reporting-advertising.amazon,suspicious,0.7205,Machine learning model: 72% likely to be phishing | The domain name has an unusual mix of characters | The domain name is unusually long | The domain name contains several hyphens
+19501,mp4moviez.deal,suspicious,0.6474,Machine learning model: 65% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+19512,geocities.co.jp,suspicious,0.5146,Machine learning model: 51% likely to be phishing
+19543,inra.fr,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19558,xnhau.band,suspicious,0.6739,Machine learning model: 67% likely to be phishing
+19559,hdhub4u.fast,suspicious,0.6491,Machine learning model: 65% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+19613,powl.io,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19645,1tamilmv.solar,suspicious,0.6322,Machine learning model: 63% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+19660,vidayu.space,suspicious,0.6997,Machine learning model: 70% likely to be phishing | The domain name has an unusual mix of characters
+19661,de5.net,suspicious,0.7022,Machine learning model: 70% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+19754,rule34.xyz,phishing,0.902,Uses a top-level domain that is often abused for phishing | Machine learning model: 90% likely to be phishing | A large share of the domain name is digits | The domain name contains digits
+19769,adsb.lol,suspicious,0.8236,Uses a top-level domain that is often abused for phishing | Machine learning model: 82% likely to be phishing
+19790,pypa.io,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19842,ufrn.br,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19901,alpornx.cam,phishing,0.8857,Uses a top-level domain that is often abused for phishing | Machine learning model: 89% likely to be phishing
+19911,xnhau.navy,suspicious,0.6739,Machine learning model: 67% likely to be phishing
+19916,snapp.taxi,suspicious,0.6739,Machine learning model: 67% likely to be phishing
+19947,mp4moviez.okinawa,suspicious,0.5679,Machine learning model: 57% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+19990,xn--l3c7bcjonr.com,phishing,0.7176,"Domain uses punycode (xn--), which can hide look-alike letters | Machine learning model: 72% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits"
+19994,eyeo.it,suspicious,0.5319,Machine learning model: 53% likely to be phishing
+19997,7dakalr1490.info,suspicious,0.6591,Machine learning model: 66% likely to be phishing | The domain name has an unusual mix of characters | A large share of the domain name is digits | The domain name contains digits
+19999,dpbgj.xyz,suspicious,0.8287,Uses a top-level domain that is often abused for phishing | Machine learning model: 83% likely to be phishing
