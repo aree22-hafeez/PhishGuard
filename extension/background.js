@@ -35,6 +35,31 @@ function cleanUrl(url) {
   return u.toString();
 }
 
+async function postServer(path, body, timeout = TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const res = await fetch(`${await getServer()}${path}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body), signal: controller.signal
+    });
+    if (!res.ok) throw new Error(`server returned ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Today's counters for the popup ("checked today", "threats today")
+async function countStat(label) {
+  const today = new Date().toDateString();
+  let { stats } = await chrome.storage.local.get("stats");
+  if (!stats || stats.date !== today) stats = { date: today, checked: 0, threats: 0 };
+  stats.checked += 1;
+  if (label === "phishing" || label === "suspicious") stats.threats += 1;
+  await chrome.storage.local.set({ stats });
+}
+
 async function askServer(url, page) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -42,7 +67,7 @@ async function askServer(url, page) {
     const res = await fetch(`${await getServer()}/api/check`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url, page_features: page }),
+      body: JSON.stringify(page ? { url, page_features: page } : { url, source: "link" }),
       signal: controller.signal
     });
     if (!res.ok) throw new Error(`server returned ${res.status}`);
@@ -103,6 +128,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg.type === "CHECK_PAGE" && tabId !== null) {
       await showOnToolbar(tabId, "unknown");
       const result = await checkUrl(msg.url, msg.page);
+      await countStat(result.label);
       await showOnToolbar(tabId, result.label);
       await saveTabResult(tabId, result);
       sendResponse(result);
@@ -110,6 +136,27 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
     else if (msg.type === "CHECK_LINK") {           // from the popup's "check a link" box
       sendResponse(await checkUrl(msg.url, null));
+    }
+
+    else if (msg.type === "CHECK_LINKS") {          // link scanner (content.js)
+      try {
+        sendResponse(await postServer("/api/check_links", { urls: msg.urls }, 20000));
+      } catch (e) {
+        // server down: offline rules, URL only
+        const flagged = msg.urls.map((url) => Object.assign({ url }, PG.offlineCheck(url, null)))
+          .filter((r) => r.label === "phishing" || r.label === "suspicious")
+          .map((r) => ({ url: r.url, domain: PG.registeredDomain(new URL(r.url).hostname), label: r.label, reasons: r.reasons.slice(0, 3) }));
+        sendResponse({ checked: msg.urls.length, flagged, offline: true });
+      }
+    }
+
+    else if (msg.type === "REPORT") {               // "this result is wrong" from the popup
+      try {
+        await postServer("/api/feedback", { domain: msg.domain, label: msg.label, verdict: msg.verdict });
+        sendResponse({ ok: true });
+      } catch (e) {
+        sendResponse({ ok: false, error: "Server not reachable" });
+      }
     }
 
     else if (msg.type === "TRUST_SITE") {

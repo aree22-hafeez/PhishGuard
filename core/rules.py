@@ -20,25 +20,25 @@ from core.features import (
 
 # brand keyword -> official registered domains of that brand
 BRANDS = {
-    "google": ["google.com", "google.com.pk", "youtube.com", "gmail.com", "googleusercontent.com", "gstatic.com"],
+    "google": ["google.com", "google.com.pk", "youtube.com", "gmail.com", "googleusercontent.com", "gstatic.com", "googleapis.com"],
     "gmail": ["gmail.com", "google.com"],
     "youtube": ["youtube.com", "youtu.be"],
-    "facebook": ["facebook.com", "fb.com", "fbcdn.net", "messenger.com"],
-    "instagram": ["instagram.com"],
+    "facebook": ["facebook.com", "fb.com", "fbcdn.net", "messenger.com", "facebook.net"],
+    "instagram": ["instagram.com", "cdninstagram.com"],
     "whatsapp": ["whatsapp.com", "whatsapp.net"],
-    "microsoft": ["microsoft.com", "live.com", "office.com", "microsoftonline.com", "outlook.com", "bing.com", "msn.com", "sharepoint.com"],
+    "microsoft": ["microsoft.com", "live.com", "office.com", "microsoftonline.com", "outlook.com", "bing.com", "msn.com", "sharepoint.com", "msauth.net", "msftauth.net", "live.net", "microsoftonline-p.com"],
     "outlook": ["outlook.com", "live.com", "office.com", "microsoft.com"],
     "office365": ["office.com", "microsoft.com", "microsoftonline.com"],
     "onedrive": ["live.com", "microsoft.com", "onedrive.com"],
-    "apple": ["apple.com", "icloud.com"],
+    "apple": ["apple.com", "icloud.com", "cdn-apple.com", "apple-cloudkit.com"],
     "icloud": ["icloud.com", "apple.com"],
-    "amazon": ["amazon.com", "amazon.co.uk", "amazon.in", "amazon.de", "amazonaws.com", "aws.amazon.com"],
-    "netflix": ["netflix.com"],
-    "paypal": ["paypal.com", "paypal.me"],
-    "linkedin": ["linkedin.com"],
-    "twitter": ["twitter.com", "x.com", "t.co"],
-    "yahoo": ["yahoo.com"],
-    "dropbox": ["dropbox.com"],
+    "amazon": ["amazon.com", "amazon.co.uk", "amazon.in", "amazon.de", "amazonaws.com", "aws.amazon.com", "media-amazon.com", "ssl-images-amazon.com"],
+    "netflix": ["netflix.com", "nflxext.com", "nflximg.net"],
+    "paypal": ["paypal.com", "paypal.me", "paypalobjects.com"],
+    "linkedin": ["linkedin.com", "licdn.com"],
+    "twitter": ["twitter.com", "x.com", "t.co", "twimg.com"],
+    "yahoo": ["yahoo.com", "yimg.com"],
+    "dropbox": ["dropbox.com", "dropboxstatic.com"],
     "adobe": ["adobe.com"],
     "docusign": ["docusign.com", "docusign.net"],
     "binance": ["binance.com"],
@@ -55,6 +55,20 @@ BRANDS = {
     "easypaisa": ["easypaisa.com.pk"],
     "jazzcash": ["jazzcash.com.pk"],
     "daraz": ["daraz.pk", "daraz.com"],
+}
+
+# How each brand is written on a page (for the impersonation check)
+BRAND_PHRASES = {
+    "google": ["Google"], "gmail": ["Gmail"], "youtube": ["YouTube"], "facebook": ["Facebook"],
+    "instagram": ["Instagram"], "whatsapp": ["WhatsApp"], "microsoft": ["Microsoft"],
+    "outlook": ["Outlook"], "office365": ["Office 365", "Microsoft 365"], "onedrive": ["OneDrive"],
+    "apple": ["Apple ID", "Apple Account"], "icloud": ["iCloud"], "amazon": ["Amazon"],
+    "netflix": ["Netflix"], "paypal": ["PayPal"], "linkedin": ["LinkedIn"], "twitter": ["Twitter"],
+    "yahoo": ["Yahoo"], "dropbox": ["Dropbox"], "adobe": ["Adobe"], "docusign": ["DocuSign"],
+    "binance": ["Binance"], "coinbase": ["Coinbase"], "metamask": ["MetaMask"], "steam": ["Steam"],
+    "dhl": ["DHL"], "fedex": ["FedEx"], "chase": ["Chase Bank", "Chase Online"],
+    "wellsfargo": ["Wells Fargo"], "bankofamerica": ["Bank of America"], "hbl": ["HBL", "Habib Bank"],
+    "meezanbank": ["Meezan Bank"], "easypaisa": ["Easypaisa"], "jazzcash": ["JazzCash"], "daraz": ["Daraz"],
 }
 
 # Lookalike characters used in typosquatting ("paypa1", "rnicrosoft", ...)
@@ -224,6 +238,39 @@ def is_local_ip(host):
     return bool(LOCAL_IP.match(host))
 
 
+def check_impersonation(reg_domain, page):
+    """
+    The page presents itself as a brand (title / heading / logo text, or the
+    brand's own icon file) but is not on that brand's domain.
+    Returns (strength, message) items.
+    """
+    found = []
+    if not page:
+        return found
+    asks_secret = page.get("has_password_field", 0) >= 1
+    text = page.get("page_brand_text", "")
+    for brand, phrases in BRAND_PHRASES.items():
+        if is_official_domain(reg_domain, brand):
+            continue
+        if any(re.search(r"\b" + re.escape(ph.lower()) + r"\b", text) for ph in phrases):
+            name = phrases[0]
+            if asks_secret:
+                found.append(("strong", f"Page presents itself as {name} and asks for a password, "
+                                        f"but it is not on {name}'s website"))
+            else:
+                found.append(("weak", f"Page mentions {name} in its title or logo but is not on {name}'s website"))
+            break
+    fav = page.get("favicon_host", "")
+    if fav:
+        fav_reg = get_registered_domain(fav)
+        for brand in BRANDS:
+            if is_official_domain(fav_reg, brand) and not is_official_domain(reg_domain, brand):
+                found.append(("strong", f"Page loads its icon directly from {BRAND_PHRASES[brand][0]}'s website ({fav_reg}), "
+                                        "a common trick in copied phishing pages"))
+                break
+    return found
+
+
 def rule_checks(url_feats, page, host, path, domain_age):
     """
     Returns a list of (strength, message). strength is "strong" or "weak".
@@ -264,6 +311,7 @@ def rule_checks(url_feats, page, host, path, domain_age):
         found.append(("weak", "URL contains several words like 'login', 'verify' or 'secure'"))
 
     if page:
+        found.extend(check_impersonation(get_registered_domain(host) if not is_ip_address(host) else host, page))
         if page["has_password_field"] and page["has_external_form_submit"]:
             found.append(("strong", "Password form sends your data to a different website"))
         if page["has_password_field"] and not url_feats["is_https"]:

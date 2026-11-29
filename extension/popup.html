@@ -11,14 +11,27 @@
     <span id="server" class="server">checking server...</span>
   </header>
 
+  <div class="today"><span id="today">Today: -</span><a href="#" id="openApp">Open web app &#8599;</a></div>
+
   <section id="status" class="card unknown">
     <div class="label" id="label">No result for this tab yet</div>
     <div class="domain" id="domain"></div>
     <div class="prob" id="prob"></div>
     <ul id="reasons"></ul>
+    <div id="explain"></div>
     <div class="source" id="source"></div>
+    <div id="report" class="report hidden">Wrong result?
+      <button class="small" id="repFalse">It is safe</button><button class="small" id="repMissed">It is phishing</button>
+      <span id="repMsg"></span></div>
     <button id="trustBtn" class="hidden">Trust this site</button>
     <button id="untrustBtn" class="hidden">Remove from trusted sites</button>
+  </section>
+
+  <section class="card">
+    <h2>Scan links on this page</h2>
+    <p class="hint">Checks every link to another website (without opening it) and outlines dangerous ones in red. Useful in Gmail and on social media.</p>
+    <button id="scanLinks">Scan links</button>
+    <div id="scanOut"></div>
   </section>
 
   <section class="card">

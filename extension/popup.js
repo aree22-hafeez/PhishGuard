@@ -46,6 +46,17 @@ async function showTabResult() {
   (r.reasons || []).forEach((reason) => list.appendChild(el("li", reason)));
   if (!r.reasons || !r.reasons.length) list.appendChild(el("li", "No warning signs found"));
   document.getElementById("source").textContent = "Checked by: " + (r.source || "PhishGuard");
+  showExplanation(r.explanation);
+  if (r.domain && r.label !== "trusted" && !r.offline) {
+    const rep = document.getElementById("report");
+    rep.classList.remove("hidden");
+    const report = async (verdict) => {
+      const res = await send({ type: "REPORT", domain: r.domain, label: r.label, verdict });
+      document.getElementById("repMsg").textContent = res && res.ok ? " Thanks, saved." : " Server not reachable.";
+    };
+    document.getElementById("repFalse").onclick = () => report("false_alarm");
+    document.getElementById("repMissed").onclick = () => report("missed_phishing");
+  }
 
   const trustBtn = document.getElementById("trustBtn");
   const untrustBtn = document.getElementById("untrustBtn");
@@ -64,6 +75,67 @@ async function showTabResult() {
     window.close();
   };
 }
+
+// Explainable AI: top features that pushed the score up (red) or down (green)
+function showExplanation(items) {
+  const box = document.getElementById("explain");
+  box.innerHTML = "";
+  if (!items || !items.length) return;
+  box.appendChild(el("div", "Why (top model features):", "xtitle"));
+  const top = items.slice(0, 4);
+  const max = Math.max(...top.map((x) => Math.abs(x.impact)), 0.05);
+  top.forEach((x) => {
+    const row = el("div", null, "xrow");
+    row.appendChild(el("span", x.label, "xl"));
+    const bar = el("span", null, "xb");
+    const fill = document.createElement("i");
+    fill.style.width = (Math.abs(x.impact) / max * 100) + "%";
+    fill.style.left = "0";
+    fill.style.background = x.impact > 0 ? "#c62828" : "#2e7d32";
+    bar.appendChild(fill);
+    row.appendChild(bar);
+    row.appendChild(el("span", (x.impact > 0 ? "+" : "−") + Math.round(Math.abs(x.impact) * 100) + "%", "xv"));
+    box.appendChild(row);
+  });
+}
+
+async function showToday() {
+  const { stats } = await chrome.storage.local.get("stats");
+  const ok = stats && stats.date === new Date().toDateString();
+  document.getElementById("today").textContent = `Today: ${ok ? stats.checked : 0} pages checked · ${ok ? stats.threats : 0} warnings`;
+}
+
+document.getElementById("openApp").addEventListener("click", async (e) => {
+  e.preventDefault();
+  const { server } = await chrome.storage.sync.get("server");
+  chrome.tabs.create({ url: server || "http://127.0.0.1:5000" });
+});
+
+document.getElementById("scanLinks").addEventListener("click", async () => {
+  const out = document.getElementById("scanOut");
+  const btn = document.getElementById("scanLinks");
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab || !/^https?:/.test(tab.url || "")) { out.textContent = "Links can only be scanned on normal web pages."; return; }
+  btn.disabled = true;
+  out.textContent = "Scanning links...";
+  chrome.tabs.sendMessage(tab.id, { type: "SCAN_LINKS" }, (res) => {
+    btn.disabled = false;
+    if (chrome.runtime.lastError || !res) { out.textContent = "Reload the page and try again."; return; }
+    if (res.error) { out.textContent = res.error; return; }
+    out.innerHTML = "";
+    const n = res.flagged.length;
+    out.appendChild(el("div", `Checked ${res.checked} links to other websites: ` +
+      (n ? `${n} dangerous (outlined on the page).` : "no dangerous links found.") + (res.offline ? " (offline rules)" : "")));
+    const ul = el("ul");
+    res.flagged.slice(0, 5).forEach((f) => {
+      const li = el("li");
+      li.appendChild(el("span", f.label, "pill " + f.label));
+      li.appendChild(document.createTextNode(" " + f.domain));
+      ul.appendChild(li);
+    });
+    if (n) out.appendChild(ul);
+  });
+});
 
 async function showWhitelist() {
   const { whitelist = [] } = await chrome.storage.sync.get("whitelist");
@@ -101,3 +173,4 @@ document.getElementById("linkForm").addEventListener("submit", async (e) => {
 showServerStatus();
 showTabResult();
 showWhitelist();
+showToday();

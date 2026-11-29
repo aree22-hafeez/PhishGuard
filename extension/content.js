@@ -31,6 +31,21 @@
       el.offsetWidth <= 1 || el.offsetHeight <= 1 || w === 0 || h === 0;
   }
 
+  // Text that tells which brand the page claims to be: title, main heading, logo alt text
+  function brandText() {
+    const parts = [document.title];
+    const h1 = document.querySelector("h1, h2");
+    if (h1) parts.push(h1.innerText);
+    document.querySelectorAll("img[alt]").forEach((img, i) => { if (i < 5) parts.push(img.getAttribute("alt")); });
+    return parts.join(" | ").replace(/\s+/g, " ").slice(0, 400);
+  }
+
+  function faviconHost() {
+    const link = document.querySelector("link[rel~='icon']");
+    if (!link) return "";
+    try { return new URL(link.getAttribute("href"), location.href).hostname; } catch (e) { return ""; }
+  }
+
   // Must match PAGE_FEATURES in core/features.py
   function collectPageFeatures() {
     const here = PG.registeredDomain(location.hostname);
@@ -76,7 +91,10 @@
       num_js: document.scripts.length,
       mentions_bank: html.includes("bank") ? 1 : 0,
       mentions_pay: html.includes("pay") ? 1 : 0,
-      mentions_crypto: html.includes("crypto") ? 1 : 0
+      mentions_crypto: html.includes("crypto") ? 1 : 0,
+      // used by the brand-impersonation rule (not by the model)
+      page_brand_text: brandText(),
+      favicon_host: faviconHost()
     };
   }
 
@@ -237,7 +255,40 @@
     }
   });
 
-  chrome.runtime.onMessage.addListener((msg) => {
+  // ---------------- Link scanner ----------------
+  // Checks every link on the page that goes to another website (by URL only,
+  // nothing is opened) and outlines the dangerous ones in red / orange.
+  function scanLinks(sendResponse) {
+    const here = PG.registeredDomain(location.hostname);
+    const byUrl = new Map();
+    document.querySelectorAll("a[href]").forEach((a) => {
+      let u;
+      try { u = new URL(a.getAttribute("href"), location.href); } catch (e) { return; }
+      if (u.protocol !== "http:" && u.protocol !== "https:") return;
+      if (PG.registeredDomain(u.hostname) === here) return;     // same website: skip
+      u.hash = "";
+      const key = u.toString();
+      if (!byUrl.has(key)) byUrl.set(key, []);
+      byUrl.get(key).push(a);
+    });
+    const urls = Array.from(byUrl.keys()).slice(0, 200);
+    if (!urls.length) { sendResponse({ checked: 0, flagged: [] }); return; }
+    chrome.runtime.sendMessage({ type: "CHECK_LINKS", urls }, (res) => {
+      if (chrome.runtime.lastError || !res) { sendResponse({ error: "Could not check links" }); return; }
+      res.flagged.forEach((f) => {
+        (byUrl.get(f.url) || []).forEach((a) => {
+          const color = f.label === "phishing" ? "#c62828" : "#e08a00";
+          a.style.outline = `3px dashed ${color}`;
+          a.style.outlineOffset = "2px";
+          a.title = `PhishGuard: ${f.label.toUpperCase()} link - ${f.reasons.join("; ")}`;
+        });
+      });
+      sendResponse(res);
+    });
+  }
+
+  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (msg.type === "SCAN_LINKS") { scanLinks(sendResponse); return true; }
     if (msg.type === "RESCAN" && location.href !== lastCheckedUrl) {
       recheckedForPassword = false;
       guardAllowed = false;

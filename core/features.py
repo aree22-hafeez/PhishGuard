@@ -289,6 +289,13 @@ def clean_page_features(raw):
         clean["num_hidden_iframes"] = min(max(float(raw.get("num_hidden_iframes", 0)), 0.0), 500.0)
     except (TypeError, ValueError):
         clean["num_hidden_iframes"] = 0.0
+    # Brand text shown on the page (title, main heading, logo alt text) and the
+    # host the favicon is loaded from - used by the impersonation check.
+    text = raw.get("page_brand_text", "")
+    clean["page_brand_text"] = text[:400].lower() if isinstance(text, str) else ""
+    fav = raw.get("favicon_host", "")
+    fav = fav.lower().strip() if isinstance(fav, str) else ""
+    clean["favicon_host"] = fav if re.fullmatch(r"[a-z0-9.-]{1,253}", fav) else ""
     return clean
 
 

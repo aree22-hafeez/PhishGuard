@@ -39,25 +39,25 @@
   ];
 
   const BRANDS = {
-    google: ["google.com", "google.com.pk", "youtube.com", "gmail.com", "googleusercontent.com", "gstatic.com"],
+    google: ["google.com", "google.com.pk", "youtube.com", "gmail.com", "googleusercontent.com", "gstatic.com", "googleapis.com"],
     gmail: ["gmail.com", "google.com"],
     youtube: ["youtube.com", "youtu.be"],
-    facebook: ["facebook.com", "fb.com", "fbcdn.net", "messenger.com"],
-    instagram: ["instagram.com"],
+    facebook: ["facebook.com", "fb.com", "fbcdn.net", "messenger.com", "facebook.net"],
+    instagram: ["instagram.com", "cdninstagram.com"],
     whatsapp: ["whatsapp.com", "whatsapp.net"],
-    microsoft: ["microsoft.com", "live.com", "office.com", "microsoftonline.com", "outlook.com", "bing.com", "msn.com", "sharepoint.com"],
+    microsoft: ["microsoft.com", "live.com", "office.com", "microsoftonline.com", "outlook.com", "bing.com", "msn.com", "sharepoint.com", "msauth.net", "msftauth.net", "live.net", "microsoftonline-p.com"],
     outlook: ["outlook.com", "live.com", "office.com", "microsoft.com"],
     office365: ["office.com", "microsoft.com", "microsoftonline.com"],
     onedrive: ["live.com", "microsoft.com", "onedrive.com"],
-    apple: ["apple.com", "icloud.com"],
+    apple: ["apple.com", "icloud.com", "cdn-apple.com", "apple-cloudkit.com"],
     icloud: ["icloud.com", "apple.com"],
-    amazon: ["amazon.com", "amazon.co.uk", "amazon.in", "amazon.de", "amazonaws.com", "aws.amazon.com"],
-    netflix: ["netflix.com"],
-    paypal: ["paypal.com", "paypal.me"],
-    linkedin: ["linkedin.com"],
-    twitter: ["twitter.com", "x.com", "t.co"],
-    yahoo: ["yahoo.com"],
-    dropbox: ["dropbox.com"],
+    amazon: ["amazon.com", "amazon.co.uk", "amazon.in", "amazon.de", "amazonaws.com", "aws.amazon.com", "media-amazon.com", "ssl-images-amazon.com"],
+    netflix: ["netflix.com", "nflxext.com", "nflximg.net"],
+    paypal: ["paypal.com", "paypal.me", "paypalobjects.com"],
+    linkedin: ["linkedin.com", "licdn.com"],
+    twitter: ["twitter.com", "x.com", "t.co", "twimg.com"],
+    yahoo: ["yahoo.com", "yimg.com"],
+    dropbox: ["dropbox.com", "dropboxstatic.com"],
     adobe: ["adobe.com"],
     docusign: ["docusign.com", "docusign.net"],
     binance: ["binance.com"],
@@ -74,6 +74,45 @@
     easypaisa: ["easypaisa.com.pk"],
     jazzcash: ["jazzcash.com.pk"],
     daraz: ["daraz.pk", "daraz.com"]
+  };
+
+  // How each brand is written on a page (impersonation check) - same as core/rules.py
+  const BRAND_PHRASES = {
+    google: ["Google"],
+    gmail: ["Gmail"],
+    youtube: ["YouTube"],
+    facebook: ["Facebook"],
+    instagram: ["Instagram"],
+    whatsapp: ["WhatsApp"],
+    microsoft: ["Microsoft"],
+    outlook: ["Outlook"],
+    office365: ["Office 365", "Microsoft 365"],
+    onedrive: ["OneDrive"],
+    apple: ["Apple ID", "Apple Account"],
+    icloud: ["iCloud"],
+    amazon: ["Amazon"],
+    netflix: ["Netflix"],
+    paypal: ["PayPal"],
+    linkedin: ["LinkedIn"],
+    twitter: ["Twitter"],
+    yahoo: ["Yahoo"],
+    dropbox: ["Dropbox"],
+    adobe: ["Adobe"],
+    docusign: ["DocuSign"],
+    binance: ["Binance"],
+    coinbase: ["Coinbase"],
+    metamask: ["MetaMask"],
+    steam: ["Steam"],
+    dhl: ["DHL"],
+    fedex: ["FedEx"],
+    chase: ["Chase Bank", "Chase Online"],
+    wellsfargo: ["Wells Fargo"],
+    bankofamerica: ["Bank of America"],
+    hbl: ["HBL", "Habib Bank"],
+    meezanbank: ["Meezan Bank"],
+    easypaisa: ["Easypaisa"],
+    jazzcash: ["JazzCash"],
+    daraz: ["Daraz"]
   };
 
   const HOMOGLYPHS = [["rn", "m"], ["vv", "w"], ["0", "o"], ["1", "l"], ["3", "e"], ["5", "s"], ["@", "a"], ["$", "s"]];
@@ -177,6 +216,37 @@
     return null;
   }
 
+  function escapeRe(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  // Same logic as core/rules.py -> check_impersonation(). Returns [[strength, message], ...]
+  function checkImpersonation(regDomain, page) {
+    const found = [];
+    if (!page) return found;
+    const asksSecret = page.has_password_field >= 1;
+    const text = (page.page_brand_text || "").toLowerCase();
+    for (const brand in BRAND_PHRASES) {
+      if (isOfficial(regDomain, brand)) continue;
+      const phrases = BRAND_PHRASES[brand];
+      if (phrases.some((ph) => new RegExp("\\b" + escapeRe(ph.toLowerCase()) + "\\b").test(text))) {
+        const name = phrases[0];
+        if (asksSecret) found.push(["strong", `Page presents itself as ${name} and asks for a password, but it is not on ${name}'s website`]);
+        else found.push(["weak", `Page mentions ${name} in its title or logo but is not on ${name}'s website`]);
+        break;
+      }
+    }
+    const fav = (page.favicon_host || "").toLowerCase();
+    if (fav) {
+      const favReg = registeredDomain(fav);
+      for (const brand in BRANDS) {
+        if (isOfficial(favReg, brand) && !isOfficial(regDomain, brand)) {
+          found.push(["strong", `Page loads its icon directly from ${BRAND_PHRASES[brand][0]}'s website (${favReg}), a common trick in copied phishing pages`]);
+          break;
+        }
+      }
+    }
+    return found;
+  }
+
   // Offline rule-based check: used when the PhishGuard server is unreachable.
   function offlineCheck(url, page) {
     let u;
@@ -208,6 +278,9 @@
     if (words >= 2) weak.push("URL contains several words like 'login', 'verify' or 'secure'");
 
     if (page) {
+      for (const [strength, msg] of checkImpersonation(isIp(host) ? host : registeredDomain(host), page)) {
+        (strength === "strong" ? strong : weak).push(msg);
+      }
       if (page.has_password_field && page.has_external_form_submit) strong.push("Password form sends your data to a different website");
       if (page.has_password_field && u.protocol !== "https:") strong.push("Asks for a password over an insecure (HTTP) connection");
       if (page.num_hidden_iframes > 0) weak.push("Page contains hidden iframes");
@@ -222,5 +295,5 @@
     return { label, reasons: strong.concat(weak) };
   }
 
-  global.PG = { registeredDomain, subdomainLabels, isIp, isFreeHosting, checkLookalike, offlineCheck };
+  global.PG = { registeredDomain, subdomainLabels, isIp, isFreeHosting, checkLookalike, checkImpersonation, offlineCheck };
 })(typeof self !== "undefined" ? self : window);
