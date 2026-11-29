@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard</title>
+  <link rel="icon" href="/web/logo.png">
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <nav>
+    <div class="brand"><img src="/web/logo.png" alt="">PhishGuard</div>
+    <a href="#home" data-page="home"><span class="ico">&#127968;</span>Home</a>
+    <div class="section">Check</div>
+    <a href="#scan" data-page="scan"><span class="ico">&#128269;</span>URL Scanner</a>
+    <a href="#email" data-page="email"><span class="ico">&#9993;</span>Email Analyzer</a>
+    <a href="#qr" data-page="qr"><span class="ico">&#9638;</span>QR Code Scanner</a>
+    <div class="section">Monitor</div>
+    <a href="#history" data-page="history"><span class="ico">&#128338;</span>History</a>
+    <a href="#analytics" data-page="analytics"><span class="ico">&#128202;</span>Analytics</a>
+    <a href="#threats" data-page="threats"><span class="ico">&#9888;</span>Threat Intelligence</a>
+    <div class="section">Learn</div>
+    <a href="#model" data-page="model"><span class="ico">&#129504;</span>Model &amp; Research</a>
+    <a href="#about" data-page="about"><span class="ico">&#128274;</span>Security &amp; Privacy</a>
+    <div class="foot"><span id="navStatus"><span class="dot"></span>checking...</span><br>CS3002 Information Security<br>FAST-NUCES Lahore</div>
+  </nav>
+
+  <main>
+    <!-- ================= HOME ================= -->
+    <section class="page" id="page-home">
+      <div class="hero">
+        <img src="/web/logo.png" alt="">
+        <div>
+          <h1>PhishGuard</h1>
+          <p>Real-time phishing website detection with machine learning, security rules and live threat intelligence. The Chrome extension checks every page you open; this web app lets you check links, emails and QR codes, and see how the system works.</p>
+        </div>
+      </div>
+      <div class="grid g4 mb" id="homeStats"></div>
+      <div class="grid g2 mb">
+        <div class="card"><h2>System status</h2><table id="statusTable"></table></div>
+        <div class="card"><h2>Recent checks <span class="muted">(updates live)</span></h2><div class="scroll" style="max-height:260px"><table id="recentTable"></table></div></div>
+      </div>
+      <div class="card">
+        <h2>How PhishGuard decides</h2>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><b>Read the page</b>The extension reads 20 features from the open page: password fields, where forms send data, links, title, icon.</div>
+          <div class="step"><span class="n">2</span><b>Machine learning</b>An XGBoost model trained on 235,370 URLs gives a phishing probability from 34 features.</div>
+          <div class="step"><span class="n">3</span><b>Security rules + threat feed</b>Look-alike brands, brand impersonation, domain age, password over HTTP, and the live OpenPhish list.</div>
+          <div class="step"><span class="n">4</span><b>Protect</b>Warning banner, red icon and Password Guard, which blocks typing or sending a password.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= URL SCANNER ================= -->
+    <section class="page" id="page-scan">
+      <h1>URL Scanner</h1>
+      <p class="sub">Check a link before opening it. The page is <b>not</b> opened: only the URL is analysed with the URL model, the security rules, the domain age and the threat feed.</p>
+      <div class="card">
+        <form id="scanForm" class="row">
+          <input type="text" id="scanUrl" placeholder="Paste a link, e.g. http://paypa1-account-verify.com/login" autocomplete="off">
+          <button type="submit">Check link</button>
+        </form>
+        <div class="row" style="margin-top:10px">
+          <span class="muted">Try:</span>
+          <button class="light ex" data-url="https://github.com/login">github.com/login</button>
+          <button class="light ex" data-url="https://cheap-deals-online.store">cheap-deals-online.store</button>
+          <button class="light ex" data-url="http://paypa1-account-verify.com/login">paypa1-account-verify.com</button>
+          <button class="light ex" data-url="https://login-microsoft-office.web.app">login-microsoft-office.web.app</button>
+        </div>
+      </div>
+      <div id="scanResult"></div>
+    </section>
+
+    <!-- ================= EMAIL ================= -->
+    <section class="page" id="page-email">
+      <h1>Email Analyzer</h1>
+      <p class="sub">Paste a suspicious email (text or HTML). PhishGuard checks the sender, every link (without opening it), links that hide their real address, and pressure language.</p>
+      <div class="card">
+        <div class="row mb"><input type="text" id="emailSender" placeholder='Sender, e.g. "PayPal Security" <alerts@gmail.com> (optional)'></div>
+        <textarea id="emailText" placeholder="Paste the email here..."></textarea>
+        <div class="row" style="margin-top:10px">
+          <button id="emailBtn">Analyze email</button>
+          <button class="light" id="emailEx1">Load phishing example</button>
+          <button class="light" id="emailEx2">Load normal example</button>
+        </div>
+      </div>
+      <div id="emailResult"></div>
+    </section>
+
+    <!-- ================= QR ================= -->
+    <section class="page" id="page-qr">
+      <h1>QR Code Scanner</h1>
+      <p class="sub">"Quishing" is phishing through QR codes on posters, parking meters, menus and fake bills. Upload a photo or screenshot of a QR code; the link inside is checked without opening it.</p>
+      <div class="card">
+        <div class="drop" id="qrDrop">Click or drop an image of a QR code here<br><span class="muted">PNG or JPG, up to 6 MB</span><img id="qrPreview" alt="" hidden></div>
+        <input type="file" id="qrFile" accept="image/*" hidden>
+        <div class="row" style="margin-top:10px"><a class="btn" href="/web/demo-qr.png" download>Download a test QR code</a><span class="muted">(contains a fake phishing link for testing)</span></div>
+      </div>
+      <div id="qrResult"></div>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <section class="page" id="page-history">
+      <h1>History</h1>
+      <p class="sub">Every check from the extension and this web app. Only the domain is stored, on this computer, never the full URL or page content.</p>
+      <div class="card">
+        <div class="row mb">
+          <input type="search" id="histQ" placeholder="Search domain...">
+          <select id="histLabel"><option value="">All results</option><option value="phishing">Phishing</option><option value="suspicious">Suspicious</option><option value="safe">Safe</option><option value="trusted">Trusted</option></select>
+          <button class="light" id="histRefresh">Refresh</button>
+          <button class="danger" id="histClear">Clear history</button>
+        </div>
+        <div class="scroll"><table id="histTable"></table></div>
+      </div>
+      <div class="card"><h2>Reported mistakes</h2><p class="muted">Reports from the "This result is wrong" buttons. They can be used to improve the model in future training.</p><table id="fbTable"></table></div>
+    </section>
+
+    <!-- ================= ANALYTICS ================= -->
+    <section class="page" id="page-analytics">
+      <h1>Analytics</h1>
+      <p class="sub">What PhishGuard has seen on this computer.</p>
+      <div class="grid g4 mb" id="anStats"></div>
+      <div class="grid g2 mb">
+        <div class="card"><h2>Results</h2><div id="chDonut"></div></div>
+        <div class="card"><h2>Last 7 days</h2><div id="chDays"></div></div>
+      </div>
+      <div class="grid g2 mb">
+        <div class="card"><h2>Most common warning reasons</h2><div id="chReasons"></div></div>
+        <div class="card"><h2>Most flagged domains</h2><div id="chDomains"></div></div>
+      </div>
+      <div class="card"><h2>Where the checks came from</h2><div id="chSources"></div></div>
+    </section>
+
+    <!-- ================= THREATS ================= -->
+    <section class="page" id="page-threats">
+      <h1>Threat Intelligence</h1>
+      <p class="sub">PhishGuard is a hybrid system: a live list of known phishing sites (blacklist) plus machine learning and rules for new phishing that no list knows yet.</p>
+      <div class="grid g3 mb" id="feedStats"></div>
+      <div class="grid g2 mb">
+        <div class="card">
+          <h2>Live feed</h2>
+          <p class="muted">Source: OpenPhish community feed, refreshed every hour while the server runs. A URL on the list is labelled phishing immediately. If other pages of a (non-popular) website are on the list, the site gets a strong warning.</p>
+          <button id="feedRefresh">Refresh now</button> <span id="feedMsg" class="muted"></span>
+        </div>
+        <div class="card">
+          <h2>Why both?</h2>
+          <table>
+            <tr><th></th><th>Blacklist (feed)</th><th>ML + rules</th></tr>
+            <tr><td>Known phishing</td><td class="ok">Certain</td><td>Usually</td></tr>
+            <tr><td>Brand-new phishing</td><td class="bad">Misses it</td><td class="ok">Can catch it</td></tr>
+            <tr><td>False alarms</td><td class="ok">Almost none</td><td>Some</td></tr>
+            <tr><td>Phishing on Google Forms etc.</td><td class="ok">Catches listed ones</td><td>Hard</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card"><h2>Latest entries <span class="muted">(defanged: "hxxp" and "[.]" so they cannot be clicked)</span></h2><div class="scroll"><table id="feedTable"></table></div></div>
+    </section>
+
+    <!-- ================= MODEL ================= -->
+    <section class="page" id="page-model">
+      <h1>Model &amp; Research</h1>
+      <p class="sub">How the model was trained, how it was chosen, and what we found about the dataset.</p>
+      <div class="grid g4 mb" id="modelStats"></div>
+      <div class="card"><h2>Model comparison (held-out test set)</h2><table id="modelTable"></table><p class="muted" id="modelRule"></p></div>
+      <div class="card">
+        <h2>Live accuracy test</h2>
+        <p class="muted">Picks 20 random pages from the test set (10 real phishing, 10 legitimate) that the model never saw, and runs them through the full PhishGuard pipeline using their saved page features. Nothing is opened.</p>
+        <button id="runSamples">Test 20 random unseen pages</button> <span id="sampleScore" style="font-size:18px;font-weight:700;margin-left:10px"></span>
+        <div class="scroll" style="margin-top:12px"><table id="sampleTable"></table></div>
+      </div>
+      <div class="grid g2 mb">
+        <div class="card"><h2>Finding 1: the dataset's URL shortcut</h2><p class="muted">Every legitimate URL in PhiUSIIL is a home page (https://www.site.com). A model that sees the URL path scores higher on the test set but flags almost all real inner pages (github.com/login, accounts.google.com ...).</p><div id="chBias"></div></div>
+        <div class="card"><h2>Finding 2: one feature is almost enough</h2><p class="muted">Many phishing pages were already taken down when crawled, so "how full is the page" separates the classes. That is why ML is combined with security rules.</p><table id="leakTable"></table></div>
+      </div>
+      <div class="grid g2 mb">
+        <div class="card"><h2>Real legitimate websites</h2><table id="realTable"></table></div>
+        <div class="card"><h2>Choosing the URL-only model</h2><p class="muted">Used for link checks. Chosen by false alarms on separate Tranco validation sites.</p><table id="urlTable"></table></div>
+      </div>
+      <div class="card"><h2>Graphs</h2>
+        <div class="figs">
+          <img class="wide" src="/results/confusion_matrices.png" alt="Confusion matrices">
+          <img src="/results/roc_curves.png" alt="ROC curves">
+          <img src="/results/feature_importance.png" alt="Feature importance">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="page" id="page-about">
+      <h1>Security &amp; Privacy</h1>
+      <p class="sub">How PhishGuard protects the user, and how it protects itself.</p>
+      <div class="grid g2 mb">
+        <div class="card"><h2>Privacy</h2><ul class="tips">
+          <li>The server runs only on this computer (127.0.0.1). Browsing data never goes to the internet.</li>
+          <li>History stores only the domain, never the full URL, page content or anything typed.</li>
+          <li>The #fragment of URLs is removed; sites on your whitelist are never sent to the server.</li>
+          <li>History can be cleared at any time from the History page.</li>
+        </ul></div>
+        <div class="card"><h2>Protection of the server</h2><ul class="tips">
+          <li><b>Origin check</b>: other websites cannot call the API from your browser.</li>
+          <li><b>Host check</b>: blocks DNS-rebinding attacks against the local server.</li>
+          <li><b>Input limits</b>: URL length, request size and feature values are checked.</li>
+          <li><b>No server-side fetching</b>: the server never opens checked URLs (no SSRF, no contact with attackers).</li>
+          <li><b>Security headers</b>: Content-Security-Policy, X-Frame-Options, nosniff.</li>
+          <li><b>Safe display</b>: all text is escaped, so URLs and page titles cannot inject script.</li>
+        </ul></div>
+      </div>
+      <div class="grid g2 mb">
+        <div class="card"><h2>Protection of the user</h2><ul class="tips">
+          <li><b>Warning banner</b> in a closed Shadow DOM, so the page cannot restyle it.</li>
+          <li><b>Password Guard</b> blocks typing and sending a password on flagged pages (defense in depth).</li>
+          <li><b>Offline rules</b> keep working when the server is down.</li>
+          <li><b>Link scanner</b> marks dangerous links on a page before you click them.</li>
+        </ul></div>
+        <div class="card"><h2>Known limitations</h2><ul class="tips">
+          <li>The dataset has biases, so real-world accuracy is lower than the test score.</li>
+          <li>Phishing on trusted parts of popular sites is only caught by strong rules or the feed.</li>
+          <li>Iframe content and passwords sent with JavaScript (fetch) are not checked.</li>
+          <li>Look-alike and impersonation checks cover 35 brands.</li>
+        </ul></div>
+      </div>
+      <div class="card"><h2>Team</h2><p>Aima Aftab (23L-0536) and Areej Hafeez (23L-0983), BCS-7K - CS3002 Information Security, FAST-NUCES Lahore, Fall 2026.</p></div>
+    </section>
+  </main>
+  <script src="/web/app.js"></script>
+</body>
+</html>

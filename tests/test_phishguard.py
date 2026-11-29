@@ -5,6 +5,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["PHISHGUARD_NO_WHOIS"] = "1"
+os.environ["PHISHGUARD_NO_FEED"] = "1"      # no internet download during tests
+os.environ["PHISHGUARD_DB"] = ":memory:"    # do not touch the real history database
 
 from core.features import ALL_FEATURES, get_registered_domain, url_features, clean_page_features
 from core.rules import check_lookalike
@@ -75,6 +77,35 @@ class TestDomainAge(unittest.TestCase):
         self.assertIsNone(rdap_creation_date("not json"))
 
 
+class TestNewDetection(unittest.TestCase):
+    def test_brand_impersonation(self):
+        from core.rules import check_impersonation
+        page = {"has_password_field": 1, "page_brand_text": "paypal: log in", "favicon_host": "www.paypalobjects.com"}
+        self.assertEqual([s for s, _ in check_impersonation("secure-login.xyz", page)], ["strong", "strong"])
+        self.assertEqual(check_impersonation("paypal.com", page), [])
+        news = {"has_password_field": 0, "page_brand_text": "paypal shares rise", "favicon_host": "cnn.com"}
+        self.assertEqual([s for s, _ in check_impersonation("cnn.com", news)], ["weak"])
+
+    def test_threat_feed(self):
+        from server.detector import Detector
+        from server.threat_feed import ThreatFeed
+        feed = ThreatFeed(auto_update=False)
+        feed._set(["https://evil.example-phish.net/paypal/login", "https://docs.google.com/forms/d/e/BAD/viewform"], "test")
+        det = Detector(use_whois=False, feed=feed)
+        self.assertEqual(det.check("https://evil.example-phish.net/paypal/login/")["label"], "phishing")
+        self.assertEqual(det.check("https://docs.google.com/forms/d/e/BAD/viewform")["threat_feed"], "url")
+        self.assertIsNone(det.check("https://docs.google.com/forms/d/e/OTHER/viewform")["threat_feed"])
+
+    def test_explanation(self):
+        from server.detector import Detector
+        det = Detector(use_whois=False)
+        if not det.url_only:
+            self.skipTest("no trained model")
+        exp = det.check("http://paypa1-account-verify.com/login")["explanation"]
+        self.assertTrue(exp)
+        self.assertTrue(all({"feature", "label", "value", "impact"} <= set(e) for e in exp))
+
+
 class TestTrust(unittest.TestCase):
     def test_host_level_trust(self):
         from server.detector import Detector
@@ -105,9 +136,22 @@ class TestDecision(unittest.TestCase):
         self.assertTrue(any("Established domain" in r for r in result["reasons"]))
 
 
+class LocalClient:
+    """Test client that talks to the server as http://127.0.0.1:5000 (the only allowed host)."""
+
+    def __init__(self):
+        self.client = app.test_client()
+
+    def __getattr__(self, method):
+        def call(*args, **kwargs):
+            kwargs.setdefault("base_url", "http://127.0.0.1:5000")
+            return getattr(self.client, method)(*args, **kwargs)
+        return call
+
+
 class TestApi(unittest.TestCase):
     def setUp(self):
-        self.client = app.test_client()
+        self.client = LocalClient()
 
     def test_health(self):
         self.assertEqual(self.client.get("/api/health").status_code, 200)
@@ -121,15 +165,53 @@ class TestApi(unittest.TestCase):
         r = self.client.post("/api/check", json={"url": "https://a.com"}, headers={"Origin": "https://evil.com"})
         self.assertEqual(r.status_code, 403)
 
-    def test_dashboard_and_info(self):
+    def test_web_app_and_info(self):
         page = self.client.get("/")
         self.assertEqual(page.status_code, 200)
+        self.assertIn("default-src 'self'", page.headers["Content-Security-Policy"])
         page.close()
-        self.assertIsInstance(self.client.get("/api/demo_samples").get_json(), list)
         self.assertIn("selected_model", self.client.get("/api/info").get_json())
-        r = self.client.post("/api/check", json={"url": "https://a.com"}, headers={"Origin": "http://127.0.0.1:5000"})
+        self.assertIsInstance(self.client.get("/api/demo_samples").get_json(), list)
+        r = self.client.post("/api/check", json={"url": "https://a.com", "source": "web"}, headers={"Origin": "http://127.0.0.1:5000"})
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(self.client.get("/api/recent").get_json()[0]["domain"], "a.com")
+        self.assertIn("explanation", r.get_json())
+        self.assertEqual(self.client.get("/api/history?q=a.com").get_json()[0]["domain"], "a.com")
+
+    def test_dns_rebinding_blocked(self):
+        r = app.test_client().get("/api/history", base_url="http://attacker.example:5000")
+        self.assertEqual(r.status_code, 403)
+
+    def test_history_search_is_not_sql_injectable(self):
+        self.assertEqual(self.client.get("/api/history?q=' OR 1=1 --").get_json(), [])
+
+    def test_check_links_and_email(self):
+        r = self.client.post("/api/check_links", json={"urls": ["https://github.com", "http://paypa1-account-verify.com/login"]}).get_json()
+        self.assertEqual(r["checked"], 2)
+        self.assertEqual([f["domain"] for f in r["flagged"]], ["paypa1-account-verify.com"])
+        email = ('From: "PayPal Security" <alerts@gmail.com>\nYour account has been suspended. Verify your account '
+                 'within 24 hours. <a href="http://paypa1-account-verify.com/login">https://www.paypal.com</a>')
+        r = self.client.post("/api/email", json={"text": email}).get_json()
+        self.assertEqual(r["label"], "phishing")
+        self.assertEqual(r["mismatched_links"][0]["goes_to"], "paypa1-account-verify.com")
+        self.assertEqual([l["domain"] for l in r["links"]], ["paypa1-account-verify.com"])   # shown text is not a link
+
+    def test_qr(self):
+        try:
+            import cv2
+        except ImportError:
+            self.skipTest("opencv not installed")
+        import io
+        code = cv2.QRCodeEncoder.create().encode("http://paypa1-account-verify.com/login")
+        code = cv2.copyMakeBorder(cv2.resize(code, None, fx=8, fy=8, interpolation=cv2.INTER_NEAREST), 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=255)
+        png = cv2.imencode(".png", code)[1].tobytes()
+        r = self.client.post("/api/qr", data={"image": (io.BytesIO(png), "qr.png")}).get_json()
+        self.assertEqual(r["codes"][0]["result"]["label"], "phishing")
+        r = self.client.post("/api/qr", data={"image": (io.BytesIO(b"not an image"), "x.png")})
+        self.assertEqual(r.status_code, 400)
+
+    def test_feedback_validation(self):
+        self.assertEqual(self.client.post("/api/feedback", json={"domain": "a.com", "verdict": "hack"}).status_code, 400)
+        self.assertEqual(self.client.post("/api/feedback", json={"domain": "a.com", "verdict": "false_alarm"}).status_code, 200)
 
     def test_obvious_phishing(self):
         r = self.client.post("/api/check", json={"url": "http://203.0.113.7/paypal/webscr/login.php",

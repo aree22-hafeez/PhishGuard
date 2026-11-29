@@ -11,7 +11,6 @@ const ROOT = path.join(__dirname, "..");
 const R = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "results", f), "utf8"));
 const metrics = R("metrics.json");
 const tranco = R("tranco_results.json");
-const inner = R("inner_pages_results.json");
 
 const pct = (x, d = 2) => (x * 100).toFixed(d) + "%";
 const num = (x) => Number(x).toLocaleString("en-US");
@@ -76,228 +75,254 @@ const b = res[best];
 const bias = metrics.path_bias_experiment;
 const A = tranco.A_model_only_top_sites;
 const Bt = tranco.B_full_pipeline_next_sites;
-const hasXgb = models.includes("XGBoost");
+const urlc = metrics.url_only_candidates || {};
+const shot = (f) => path.join(ROOT, "docs/img", f);
 
-// ---------- content ----------
 const children = [];
 
-// Title page
+// ---------- title page ----------
 children.push(
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600, after: 120 }, children: [new TextRun({ text: "CS3002 Information Security (Fall 2026)", size: 28, font: FONT })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: "Term Project — Final Report", size: 26, font: FONT, color: "555555" })] }),
-);
-if (fs.existsSync(path.join(ROOT, "extension/icons/safe-128.png"))) children.push(image(path.join(ROOT, "extension/icons/safe-128.png"), 110));
-children.push(
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: "Term Project - Final Report", size: 26, font: FONT, color: "555555" })] }),
+  image(path.join(ROOT, "extension/icons/safe-128.png"), 110),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 300, after: 120 }, children: [new TextRun({ text: "PhishGuard", bold: true, size: 56, font: FONT, color: "1F2A44" })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 700 }, children: [new TextRun({ text: "Phishing Website Detection Using Machine Learning", size: 30, font: FONT })] }),
-  table([["Name", "Roll No.", "Section", "Part of the project"],
-    ["Aima Aftab", "23L-0536", "BCS-7K", "Chrome extension"],
-    ["Areej Hafeez", "23L-0983", "BCS-7K", "Machine learning + server"]], [2600, 1700, 1500, 3226]),
+  table([["Name", "Roll No.", "Section"], ["Aima Aftab", "23L-0536", "BCS-7K"], ["Areej Hafeez", "23L-0983", "BCS-7K"]], [3626, 2700, 2700]),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 900 }, children: [new TextRun({ text: "National University of Computer and Emerging Sciences", size: 24, font: FONT })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Department of Computer Science, Lahore Campus", size: 24, font: FONT })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 120 }, children: [new TextRun({ text: "November 2026", size: 24, font: FONT })] }),
   new Paragraph({ children: [new PageBreak()] }),
   new Paragraph({ children: [new TextRun({ text: "Contents", bold: true, size: 30, font: FONT, color: "1F2A44" })], spacing: { after: 200 } }),
-  ...[["1.", "Introduction"], ["2.", "System Architecture"], ["", "2.1 Components · 2.2 How a page is checked · 2.3 Decision rules · 2.4 Features"],
-      ["3.", "Machine Learning"], ["", "3.1 Dataset · 3.2 Dataset shortcuts (bias findings) · 3.3 Training and model selection"],
-      ["4.", "Testing on Real-World Data"], ["", "4.1 Tranco popular sites · 4.2 Real inner pages · 4.3 End-to-end extension test"],
-      ["5.", "Security Analysis"], ["", "5.1 Threat model · 5.2 Evasion · 5.3 Security of PhishGuard · 5.4 Limitations · 5.5 Lessons learned"],
-      ["6.", "Changes from the Proposal"], ["7.", "How to Run"], ["8.", "Team Contributions"], ["", "References"]]
-    .map(([n, t]) => new Paragraph({ spacing: { after: n || t === "References" ? 100 : 160 }, indent: { left: n || t === "References" ? 0 : 400 },
-      children: [new TextRun({ text: (n ? n + "  " : "") + t, font: FONT, size: n || t === "References" ? 24 : 20, bold: !!n || t === "References", color: n || t === "References" ? "222222" : "555555" })] })),
+  ...[["1.", "Introduction"], ["2.", "System Architecture"], ["3.", "Dataset and Machine Learning"], ["4.", "Testing on Real Websites"],
+      ["5.", "Security Analysis"], ["6.", "Changes from the Proposal"], ["7.", "How to Run"], ["8.", "Team Contributions"], ["", "References"]]
+    .map(([n, t]) => new Paragraph({ spacing: { after: 140 }, children: [new TextRun({ text: (n ? n + "  " : "") + t, font: FONT, size: 24, bold: true })] })),
   new Paragraph({ children: [new PageBreak()] }),
 );
 
-// 1 Introduction
+// ---------- 1 ----------
 children.push(
   H1("1. Introduction"),
-  P("Phishing sites copy the look of banks, email providers and university portals to steal passwords and card details. Browsers mostly rely on blacklists, which only work after a site has been reported, while many phishing sites stay online for only a few hours."),
-  P("**PhishGuard** is a Chrome extension with a Flask back-end that checks every website the user opens and labels it **safe**, **suspicious** or **phishing**, together with the reasons. It does not depend on a blacklist. Instead, a machine-learning model trained on the PhiUSIIL Phishing URL Dataset is combined with rule-based security checks, such as WHOIS domain age, look-alike brand domains, and password forms that send data to another site. The extension reads the features from the page the user has already opened, so the server never visits a suspicious site itself."),
-  P("This report describes the architecture (Section 2), the machine-learning work (Section 3), testing on real-world data (Section 4), and the security analysis (Section 5). The analysis covers our findings, how an attacker could get around PhishGuard, how PhishGuard itself is protected, and its limitations. Instructions for running the project are in Section 7 and in `README.md`."),
+  P("Phishing websites copy the look of banks, email services and university portals to steal passwords and card details. Browsers mostly use blacklists of reported sites, but a new phishing site is usually online for only a few hours or days, so it is often not on any list yet."),
+  P("**PhishGuard** is a Chrome extension with a Flask back-end that checks every website the user opens and labels it as **safe**, **suspicious** or **phishing**, with the reasons. It does not depend on a blacklist. It combines a machine learning model, trained on the PhiUSIIL Phishing URL Dataset, with security rules such as domain age, look-alike brand domains and password forms that send data to another website. On a flagged page, **Password Guard** stops the user from typing or sending a password."),
+  P("PhishGuard also includes a **web app** with a URL scanner, an email analyzer, a QR code scanner, history, analytics and threat intelligence pages; **explainable AI** that shows why the model decided; **brand impersonation** detection; a **live threat feed** of known phishing URLs; and a **link scanner** in the extension that marks dangerous links on any page."),
+  P("The extension reads the page that the user has already opened, so the server never visits a suspicious website itself. The server runs only on the user's own computer, so the browsing history is never sent to the internet."),
 );
 
-// 2 Architecture
+// ---------- 2 ----------
 children.push(
   H1("2. System Architecture"),
-  image(path.join(ROOT, "docs/img/architecture.png"), 560),
+  image(path.join(ROOT, "docs/img/architecture.png"), 540),
   Caption("Figure 1. PhishGuard architecture"),
   H2("2.1 Components"),
   P("**Chrome extension (Manifest V3)**"),
-  B("`content.js` runs in every page. It reads 20 page features from the open page, sends them to the background worker, and shows a warning banner. The banner is placed inside a closed Shadow DOM so the page's own CSS cannot hide or restyle it. If a password field appears later, for example in a single-page app, the page is checked again."),
-  B("`background.js` (service worker) checks the user's whitelist and a 10-minute result cache, then sends the URL and page features to the server with a 6-second timeout. It colours the toolbar icon green, orange or red for each tab. If the server cannot be reached, it uses the offline rules."),
-  B("`rules.js` contains shared helpers and an offline rule-based check: look-alike brands, IP hosts, punycode, password over HTTP, password sent to another site, and others."),
-  B("`popup` shows the current result, the reasons and the phishing probability. It also has a whitelist manager, the server status and a \"check a link before opening it\" box."),
-  P("**Flask server (listens on 127.0.0.1 only)**"),
-  B("`app.py` provides the REST API (`POST /api/check`, `GET /api/health`), with input validation and an origin check."),
-  B("`detector.py` combines the ML model, the rule checks, WHOIS domain age and the popular-site list into the final label and plain-English reasons."),
-  B("`core/features.py` and `core/rules.py` hold the feature extraction and rule code. The same code is used for training and for live detection, so the model always receives features computed in exactly the same way."),
-  P("**Offline training**: `ml/train.py` trains and compares the three models and saves the best one to `server/models/`."),
+  B("`content.js` runs in every page. It reads 20 features from the page (password fields, where forms send data, links, iframes, title, favicon and so on), shows the warning banner, and runs Password Guard."),
+  B("`background.js` checks the user's whitelist and a short cache, sends the URL and page features to the server, and sets the toolbar icon colour (green, orange or red). If the server does not answer within 6 seconds, it uses the offline rules."),
+  B("`rules.js` is a JavaScript copy of the security rules, used when the server is not running."),
+  B("The popup shows the result, the reasons and the phishing probability, the whitelist, and a \"check a link before opening it\" box."),
+  P("**Flask server (runs on 127.0.0.1 only)**"),
+  B("`app.py` provides the API (`/api/check`) with input checks, and serves the dashboard and the demo page."),
+  B("`detector.py` combines the ML model, the rules, the domain age and the popular-site list into the final label and reasons."),
+  B("`core/features.py` and `core/rules.py` contain the feature extraction and the rules. The same code is used for training and for the live server, so the features are always computed in the same way."),
+  B("`threat_feed.py` downloads the OpenPhish feed of known phishing URLs every hour (blacklist part of the hybrid system)."),
+  B("`email_analyzer.py` and `qr_scanner.py` analyse pasted emails and uploaded QR code images; `storage.py` keeps the local history (domains only) in SQLite."),
+  B("The web app (`http://127.0.0.1:5000`) has 9 pages: Home, URL Scanner, Email Analyzer, QR Code Scanner, History, Analytics, Threat Intelligence, Model & Research, and Security & Privacy."),
   H2("2.2 How a page is checked"),
-  N("The user opens a page. Once the page has loaded, `content.js` reads the page features, such as password fields, form targets and link counts, from the live page."),
-  N("`background.js` skips the check if the domain is on the user's whitelist. It removes the `#fragment` from the URL and sends `{url, page_features}` to `http://127.0.0.1:5000/api/check`."),
-  N("The server validates the input and computes 13 URL features from the registered domain. It then runs the model: the full model when page features are present, or the URL-only model when they are not."),
-  N("The rule checks run: look-alike or typosquatted brand, IP address host, punycode, password form to another domain, password over HTTP, hidden iframes, free hosting, abused TLD, and WHOIS domain age. WHOIS results are cached for 24 hours, and a lookup is stopped after 4 seconds."),
-  N("The detector applies the decision rules in Table 1 and returns the label, the probability and the reasons."),
-  N("The extension colours the toolbar icon and, for suspicious or phishing pages, shows the banner with the reasons and \"Leave this site\", \"Trust this site\" and \"Dismiss\" buttons."),
+  N("The user opens a page. When it has loaded, `content.js` reads the page features."),
+  N("`background.js` skips the check if the site is on the whitelist. Otherwise it removes the `#fragment` from the URL and sends the URL and page features to the server."),
+  N("The server computes 13 URL features from the registered domain and runs the ML model on all 34 features."),
+  N("The server runs the security rules and looks up the domain age (RDAP over HTTPS, with WHOIS as a fallback, a 24-hour cache and a 4-second limit). It also checks whether the site is in the popular-site list."),
+  N("The detector applies the decision rules (Table 1) and returns the label and the reasons."),
+  N("The extension colours the icon and, for suspicious or phishing pages, shows the banner and turns on Password Guard."),
   H2("2.3 Decision rules"),
-  table([["Condition", "Final label"],
-    ["Domain is on the user's whitelist", "Trusted (not sent to the server)"],
-    ["Domain is in the popular-site list (Tranco top 10,000)", "Safe; Suspicious if a strong rule fires"],
-    ["Model ≥ 0.85 and the domain is not older than 1 year, OR model ≥ 0.50 plus at least one strong rule, OR two or more strong rules", "Phishing"],
-    ["Model ≥ 0.50, OR one strong rule, OR two or more weak rules", "Suspicious"],
+  table([["Condition", "Label"],
+    ["Site is on the user's whitelist", "Trusted (not sent to the server)"],
+    ["URL is on the OpenPhish threat feed", "Phishing"],
+    ["Site is in the popular-site list (Tranco top 10,000)", "Safe, or Suspicious if a strong rule fires"],
+    ["Model ≥ 0.85 and the domain is not older than 1 year, OR model ≥ 0.5 with a strong rule, OR 2 or more strong rules", "Phishing"],
+    ["Model ≥ 0.5, OR 1 strong rule, OR 2 or more weak rules on a domain younger than 1 year", "Suspicious"],
     ["Otherwise", "Safe"]], [6626, 2400]),
   Caption("Table 1. How the model and the rules are combined"),
-  P("**Strong rules:** look-alike/typosquatted brand domain; brand name in a subdomain (paypal.com.verify-account.xyz); a raw public IP address as the host; punycode domain; a password form that submits to another domain; a password asked over HTTP; a domain registered fewer than 30 days ago. **Weak rules:** '@' in the URL; three or more subdomains; an abused TLD (.xyz, .top, .tk …); free hosting (github.io, web.app …); a URL longer than 100 characters; several words like 'login' or 'verify' in the URL; hidden iframes; most links external or empty; a domain younger than 180 days."),
-  H2("2.4 Features used by the model"),
+  P("**Strong rules:** URL or website on the threat feed, page that calls itself a brand (title, heading or logo text) and asks for a password but is not on that brand's domain, brand icon loaded from the brand's own website, look-alike brand domain (for example paypa1.com), brand name in a subdomain, raw public IP address, punycode domain, password form that sends data to another website, password asked over HTTP, domain younger than 30 days. **Weak rules:** '@' in the URL, many subdomains, abused TLD (.xyz, .top, …), free hosting, very long URL, words like 'login' or 'verify', hidden iframes, most links external or empty, domain younger than 180 days."),
+  P("Rules give reasons that a user can understand. They also cover cases that the dataset does not show well, which is important because of the dataset problems described in Section 3.2."),
+  H2("2.4 Features"),
   table([["Group", "Features", "Source"],
-    ["URL (13)", "domain length, hyphens, digits and digit ratio in the domain, domain entropy, login-type words in the domain, TLD length, abused TLD, free hosting, IP host, non-standard port, punycode, HTTPS", "Computed by the server from the URL (registered domain only, see Section 3.2)"],
-    ["Page (19)", "password field, form submitting to another domain, hidden fields, submit button, iframes, external / self / empty links, title, favicon, description, copyright, social-media links, images, CSS, scripts, mentions of bank / pay / crypto", "Read by content.js from the open page; PhiUSIIL columns for training"],
-    ["Derived (2)", "external-link ratio, self-link ratio", "Computed from the page counts"]], [1400, 4826, 2800]),
+    ["URL (13)", "domain length, hyphens, digits, digit ratio, entropy, login words in the domain, TLD length, abused TLD, free hosting, IP address, port, punycode, HTTPS", "Computed by the server from the registered domain"],
+    ["Page (19)", "password field, form sending to another site, hidden fields, submit button, iframes, external / own / empty links, title, favicon, description, copyright, social links, images, CSS, scripts, words bank / pay / crypto", "Read by content.js; PhiUSIIL columns for training"],
+    ["Derived (2)", "external-link ratio, own-link ratio", "Computed from the link counts"]], [1400, 4826, 2800]),
   Caption("Table 2. The 34 model features"),
 );
 
-// 3 Machine learning
+// ---------- 3 ----------
 children.push(
-  H1("3. Machine Learning"),
+  H1("3. Dataset and Machine Learning"),
   H2("3.1 Dataset"),
-  P(`We used the PhiUSIIL Phishing URL Dataset (235,795 labelled URLs with URL and page-based features). After removing duplicate URLs, **${num(metrics.dataset_rows)}** samples remained: 100,520 phishing and 134,850 legitimate. In PhiUSIIL, label 1 means legitimate, so we flipped it so that 1 means phishing, the class we want to catch. The data was split 80/20 with stratification into ${num(metrics.train_rows)} training and ${num(metrics.test_rows)} test samples. Only features that the extension can also compute from a live URL and page were used. For example, PhiUSIIL's URLSimilarityIndex, LineOfCode and redirect counts were not used.`),
-  H2("3.2 Finding: the dataset has shortcuts that do not hold in real browsing"),
-  P("Before training the final model we checked how the data was collected, and found three biases. Each would give a very high test score but a useless detector in real use."),
-  P("**(a) Every legitimate URL is a bare home page on \"www.\".** All 134,850 legitimate URLs have the form `https://www.site.com`, with no path and no other subdomain. In contrast, 60% of phishing URLs have a path and 51% use HTTP. A model that sees the path or the subdomain learns \"has a path = phishing\". To measure this we trained the same URL-only Random Forest three ways. We tested each on the PhiUSIIL test set and on 107 real legitimate inner pages that we collected, such as github.com/login, accounts.google.com, flex-student.nu.edu.pk and Daraz product pages."),
-  table([["URL features given to the model", "Test F1", "Test FPR", "Real inner pages flagged"],
+  P(`We used the PhiUSIIL Phishing URL Dataset (235,795 URLs with URL and page features). After removing duplicate URLs, **${num(metrics.dataset_rows)}** samples were left (100,520 phishing and 134,850 legitimate). We split the data 80/20 (stratified) into ${num(metrics.train_rows)} training and ${num(metrics.test_rows)} test samples. We only used features that the extension can also compute from a live page, so columns such as URLSimilarityIndex and LineOfCode were not used.`),
+  H2("3.2 Problems we found in the dataset"),
+  P("Before training the final model we checked how the data was collected and found three problems. Each one gives a very high test score but would make the extension fail on real websites."),
+  P("**(a) Every legitimate URL is a home page.** All 134,850 legitimate URLs look like `https://www.site.com`, with no path and no other subdomain, while 60% of phishing URLs have a path. A model can learn \"URL has a path = phishing\". We tested this with a URL-only Random Forest on the test set and on 107 real legitimate inner pages that we collected (github.com/login, accounts.google.com, Daraz product pages and others):"),
+  table([["URL features used", "Test F1", "Test false-positive rate", "Real inner pages flagged"],
     ...Object.entries(bias).map(([k, v]) => [k, f4(v.test_f1), pct(v.test_fpr), pct(v.real_inner_pages_flagged, 1)])],
-    [3926, 1500, 1500, 2100], { highlight: (i) => i === 1 }),
-  Caption("Table 3. Path and subdomain features look better on the dataset but fail on real pages (controlled experiment: default Random Forest, 100 trees)"),
-  P(`With path features the model reaches ${f4(Object.values(bias)[2].test_f1)} F1 on the test set, yet it flags **${pct(Object.values(bias)[2].real_inner_pages_flagged, 1)}** of normal inner pages as phishing. We therefore compute the model's URL features from the **registered domain only** (\"google.com\" for \"accounts.google.com\"), and we ignore \"www.\". Path and subdomain signals are still used, but only in the rules (long URL, login words, brand in a subdomain, many subdomains), where they add a reason without dominating the decision.`),
-  P("**(b) Many phishing pages were already taken down when they were crawled.** 46.5% of phishing pages have 10 or fewer lines of HTML (median 12 lines), while no legitimate page does (median 1,105 lines). The page features mostly measure how rich a page is. A single feature alone already separates the classes very well:"),
-  table([["Single feature (decision tree, depth 3)", "Test accuracy"],
+    [3926, 1400, 1700, 2000], { highlight: (i) => i === 1 }),
+  Caption("Table 3. Path and subdomain features look better on the dataset but fail on real pages"),
+  P(`With path features the test F1 is ${f4(Object.values(bias)[2].test_f1)}, but **${pct(Object.values(bias)[2].real_inner_pages_flagged, 1)}** of normal pages are flagged. So our model only uses features of the registered domain (for example \"google.com\" for \"accounts.google.com\"). Path and subdomain signals are still used, but only as rules.`),
+  P("**(b) Many phishing pages were already taken down when they were crawled.** 46.5% of phishing pages have 10 lines of HTML or less, while no legitimate page does. So the page features mostly measure how \"full\" a page is. One feature alone already gives very high accuracy:"),
+  table([["One feature alone (decision tree, depth 3)", "Test accuracy"],
     ...Object.entries(metrics.leakage_check_top10).slice(0, 5).map(([k, v]) => [k, pct(v)])], [6026, 3000]),
   Caption("Table 4. Accuracy of one page feature alone"),
-  P("This means the model learns \"a bare page with few links is phishing\". It explains why we combine the model with security rules that encode how phishing actually works (a password sent to another domain, a look-alike domain, a new domain), and why the final label never depends on the model alone for long-established domains (Table 1)."),
-  P("**(c) Phishing often lives on big platforms.** Many phishing URLs are hosted on docs.google.com, sites.google.com or firebase, so the URL-only model gives even google.com a high phishing score. We added a popular-site reputation list (Tranco top 10,000). The ML score alone never raises a warning on these sites, but strong rules still do. Platforms where anyone can upload content (amazonaws.com, github.io, web.app, blogspot.com and about 40 others) are deliberately left out of the list."),
+  P("This is why we do not trust the model alone. The final label also uses security rules and the domain age (Table 1)."),
+  P("**(c) Phishing is often hosted on big platforms.** Many phishing URLs are on docs.google.com (Google Forms), pantheonsite.io, bit.ly and similar platforms, where anyone can publish a page. So we built the popular-site list from the Tranco top 10,000 and removed the risky parts using only the training data: platforms with phishing on many user subdomains are removed completely (47 platforms), and hosts where the phishing was concentrated are marked as untrusted (45 hosts, for example docs.google.com, forms.office.com and bit.ly). After this, only 0.37% of the test-set phishing pages are on a trusted host. Before this step, 4.8% were."),
   H2("3.3 Training and model selection"),
-  P(`Logistic Regression (with feature scaling), Random Forest and XGBoost were each tuned with randomized search (8 settings per model) and 5-fold stratified cross-validation, optimising F1, on a 60,000-row stratified sample of the training set to keep tuning fast on a laptop CPU. The best settings were then refitted on the full training set. The selection rule was: **highest F1 among models whose false-positive rate is at most 1%**, because a detector that warns on real sites is quickly ignored by users.`),
+  P("We trained Logistic Regression (with scaling), Random Forest and XGBoost. Each model was tuned with randomized search (8 settings) and 5-fold cross-validation on a 60,000-row sample of the training set, and then retrained on the full training set. **The model was chosen by cross-validation F1 only; the test set was used only once, to report the results.**"),
+  table([["Model", "Cross-validation F1"], ...models.map((m) => [m === best ? m + " (selected)" : m, f4(metrics.cv_f1[m])])], [5026, 4000], { highlight: (i) => models[i - 1] === best }),
+  Caption("Table 5. Cross-validation F1 used for model selection"),
+  P(`A second, URL-only model is used when the page itself is not available (the link checker). For this model, false alarms on real websites matter most, so it was chosen by its false-alarm rate on separate Tranco validation sites (ranks 20,001-30,000), among the models whose cross-validation F1 is within 0.02 of the best. The selected URL-only model is **${metrics.url_only_model}**.`),
+  table([["URL-only model", "Cross-validation F1", "False alarms on validation sites"],
+    ...Object.entries(urlc).map(([k, v]) => [k === metrics.url_only_model ? k + " (selected)" : k, f4(v.cv_f1), pct(v.tranco_validation_fpr)])], [3626, 2700, 2700]),
+  Caption("Table 6. Choosing the URL-only model"),
+  H2("3.4 Results on the test set"),
   table([["Model", "Acc.", "Prec.", "Recall", "F1", "FPR", "AUC", "ms/page"],
     ...models.map((m) => [m === best ? m + " ✓" : m, pct(res[m].accuracy), pct(res[m].precision), pct(res[m].recall), f4(res[m].f1), pct(res[m].fpr), f4(res[m].roc_auc), res[m].single_page_ms.toFixed(1)])],
     [2226, 1000, 1000, 900, 900, 800, 1000, 1200], { highlight: (i) => models[i - 1] === best }),
-  Caption(`Table 5. Results on the held-out test set (${num(metrics.test_rows)} pages, threshold 0.5). ✓ = selected model`),
-);
-if (!hasXgb) children.push(P("**Note:** XGBoost is added to this table when `ml/train.py` is run on a machine with the `xgboost` package installed (it is in `requirements.txt`)."));
-children.push(
-  P(`The selected **${best}** detects ${pct(b.recall)} of phishing pages in the test set, with a false-positive rate of ${pct(b.fpr)} (${num(b.fp)} of ${num(b.fp + b.tn)} legitimate pages). It missed ${num(b.fn)} phishing pages. Classifying one page takes about ${b.single_page_ms.toFixed(0)} ms. A full check, including the rules, takes about 30–60 ms when the WHOIS result is cached and up to about 4 seconds on the first visit to a new domain (the WHOIS time limit). The URL-only model, used when no page features are available, reaches F1 ${f4(metrics.url_only_results.f1)}.`),
-  image(path.join(ROOT, "results/roc_curves.png"), 380),
-  Caption("Figure 2. ROC curves on the test set"),
+  Caption(`Table 7. Results on the test set (${num(metrics.test_rows)} pages). ✓ = selected model`),
+  P(`**${best}** found ${pct(b.recall)} of the phishing pages with a false-positive rate of ${pct(b.fpr)} (${num(b.fp)} of ${num(b.fp + b.tn)} legitimate pages). It missed ${num(b.fn)} phishing pages. One page takes about ${b.single_page_ms.toFixed(0)} ms to classify. Random Forest is almost as good, but ${best} is faster. The URL-only model reaches F1 ${f4(metrics.url_only_results.f1)}, which is lower because it does not see the page.`),
   image(path.join(ROOT, "results/confusion_matrices.png"), 560),
-  Caption("Figure 3. Confusion matrices on the test set"),
-  image(path.join(ROOT, "results/feature_importance.png"), 450),
-  Caption(`Figure 4. Most important features of the ${best} model`),
+  Caption("Figure 2. Confusion matrices on the test set"),
+  image(path.join(ROOT, "results/roc_curves.png"), 360),
+  Caption("Figure 3. ROC curves on the test set"),
+  image(path.join(ROOT, "results/feature_importance.png"), 430),
+  Caption(`Figure 4. Most important features of ${best}`),
+  P("The most important features are the link counts, social links and HTTPS, which matches finding (b): the model mostly learns how complete a page looks."),
+  P(`**Mistakes:** looking at the ${num(b.fn)} missed phishing pages, most are on hacked real websites (for example pages under wp-content/ of a normal WordPress site), where the domain and the page look normal. Most of the ${num(b.fp)} false alarms are small, simple legitimate sites with few links. Both kinds of mistake are listed in results/misclassified.csv.`),
 );
 
-// 4 Real-world testing
+// ---------- 4 ----------
 children.push(
-  H1("4. Testing on Real-World Data"),
-  H2("4.1 Popular legitimate websites (Tranco)"),
-  P("All Tranco sites are legitimate, so every warning on them is a false alarm. Domains that also appear in the training data were removed first. Two tests were run: (A) the URL-only ML model alone on the top 10,000 sites, and (B) the full PhishGuard pipeline on ranks 10,001–20,000. Those sites are not in the popular-site list, so the list cannot hide false alarms there. WHOIS was switched off to make the test fast and repeatable, so the old-domain protection in Table 1 was not active. Test B is therefore a worst case."),
+  H1("4. Testing on Real Websites"),
+  P("Because of the dataset problems, a high test score is not enough. We also tested PhishGuard on real legitimate websites. All of these sites are legitimate, so every warning is a false alarm."),
+  H2("4.1 Popular websites (Tranco list)"),
+  P("Domains that also appear in the training data were removed first. Test A runs only the URL-only ML model on the top 10,000 sites. Test B runs the full PhishGuard system on ranks 10,001-20,000, which are not in the popular-site list, so the list cannot hide any false alarms. Domain age lookups were turned off in these tests, so they show the worst case."),
   table([["Test", "Sites", "Safe", "Suspicious", "Phishing", "Any warning"],
-    ["A. ML model only, top 10k", num(A.sites_tested), num(A.safe), "–", num(A.phishing), pct(A.false_alarm_rate_any_warning)],
-    ["B. Full pipeline, ranks 10k–20k", num(Bt.sites_tested), num(Bt.safe), num(Bt.suspicious), num(Bt.phishing), pct(Bt.false_alarm_rate_any_warning)]],
+    ["A. ML model only, top 10k", num(A.sites_tested), num(A.safe), "-", num(A.phishing), pct(A.false_alarm_rate_any_warning)],
+    ["B. Full system, ranks 10k-20k", num(Bt.sites_tested), num(Bt.safe), num(Bt.suspicious), num(Bt.phishing), pct(Bt.false_alarm_rate_any_warning)]],
     [3126, 1000, 1100, 1300, 1100, 1400]),
-  Caption("Table 6. False alarms on legitimate popular websites"),
-  P(`Only ${pct(Bt.false_alarm_rate_phishing)} of the less-popular legitimate sites were labelled phishing; most other warnings are \"suspicious\". Looking at the false alarms in \`results/tranco_false_alarms.csv\`, most are domains that really look unusual: random-looking or digit-heavy names, punycode, and cheap TLDs such as .xyz, .top or .click. Brand and look-alike false alarms (google.si, rappler.com, cloud.ru) were found in an earlier run of this test and fixed by tightening the rule. The Python and JavaScript versions of the rule were then checked against each other on 40,000 domains, with no differences.`),
+  Caption("Table 8. False alarms on legitimate websites"),
+  P(`Only ${pct(Bt.false_alarm_rate_phishing)} of these sites were labelled phishing; most other warnings are only \"suspicious\". When we looked at the list (results/tranco_false_alarms.csv), most of these domains really look unusual: random or number-heavy names, punycode, and cheap TLDs such as .xyz, .top and .live. In an earlier run we also found false alarms caused by our brand rule (google.si, rappler.com, cloud.ru) and fixed the rule.`),
   H2("4.2 Real inner pages"),
-  P(`On the 107 real legitimate inner pages (login pages, inboxes, articles, dashboards), the URL-only model alone warns on ${inner.model_only.warned} pages (${pct(inner.model_only.warned_rate, 1)}). The full pipeline warns on **${inner.full_pipeline.warned}** (${pct(inner.full_pipeline.warned_rate, 1)}).`),
-  H2("4.3 End-to-end test of the extension"),
-  P("The extension was loaded unpacked in Chromium and tested against the running server:"),
-  B("The demo fake-login page is labelled **phishing** with the reasons: password form sending data to another domain, password asked over HTTP, hidden iframe, and the ML score. The toolbar icon turns red (Figure 5)."),
-  B("With the server stopped, the same page is still flagged by the offline rules, and the banner says \"Offline rules (server not reachable)\"."),
-  B("\"Trust this site\" adds the domain to the whitelist; the icon turns green and the site is no longer sent to the server."),
-  B("The popup's link checker labels `http://paypa1-account-verify.com/login` as phishing (typosquatted PayPal domain)."),
-  B("15 unit tests cover feature extraction, look-alike detection and the API: bad input, blocked origin, an obvious phishing URL, and a popular site. All pass."),
+  P("On the 107 real inner pages (login pages, inboxes, articles, dashboards), the URL-only model alone warned on 1 page (zoom.us/signin). The full system warned on 0 pages after we added the host-level popular-site list and the domain-age rule for weak signals."),
+  H2("4.3 Testing the extension"),
+  B("The demo phishing page is labelled phishing with the reasons: password sent to another website, password over HTTP, hidden iframe, and the ML score. The icon turns red."),
+  B("Password Guard: on the demo page, typing in the password box and pressing the submit button are both blocked. After \"I understand the risk\", typing works. On a safe login page, typing is not blocked."),
+  B("With the server stopped, the demo page is still flagged by the offline rules."),
+  B("Real sites (google.com, github.com/login, wikipedia.org, nu.edu.pk) are safe."),
+  B("Link checker: paypa1-account-verify.com is phishing (look-alike PayPal domain); cheap-deals-online.store is suspicious; github.com/login is safe."),
+  B("Live accuracy test on the dashboard: 20 random unseen test-set pages (10 phishing, 10 legitimate) are checked by the full system; repeated runs gave 19-20 out of 20 correct."),
+  B("The Python and JavaScript versions of the brand rule were compared on 40,000 domains with no differences, and 19 unit tests pass."),
 );
-const shot = path.join(ROOT, "docs/img/banner.png");
-if (fs.existsSync(shot)) children.push(image(shot, 540), Caption("Figure 5. Warning banner on the demo phishing page"));
-const pop = path.join(ROOT, "docs/img/popup.png");
-if (fs.existsSync(pop)) children.push(image(pop, 260), Caption("Figure 6. Popup: checking a link before opening it"));
+const imgs = [["banner.png", "Figure 5. Warning banner on the demo phishing page", 520], ["password_guard.png", "Figure 6. Password Guard blocking a password on the demo page", 520]];
+for (const [f, cap, w] of imgs) if (fs.existsSync(shot(f))) children.push(image(shot(f), w), Caption(cap));
+children.push(
+  H2("4.4 Testing the new features"),
+  P("**Brand impersonation:** we made a fake \"PayPal: Log in\" page with many links and the PayPal icon loaded from paypalobjects.com, on an unrelated domain. The ML model gave only **40%**, because the page looked complete, but the two impersonation rules labelled it **phishing**. This shows why ML and rules are combined."),
+  P("**Explainable AI:** for every check, each model feature is replaced by its typical value on legitimate sites and the change in the score is shown as a red (towards phishing) or green (towards safe) bar."),
+  P("**Email analyzer:** a fake PayPal email sent from a Gmail address, with a link that shows paypal.com but goes to paypa1-account-verify.com, was labelled phishing with four reasons; a normal university email was safe. The visible link text is not treated as a link."),
+  P("**QR scanner:** a QR code containing a phishing URL was decoded and labelled phishing; a QR code with plain text was reported as text, not a link; a non-image file was rejected."),
+  P("**Threat feed:** URLs on the feed are labelled phishing even on Google Forms, while other Google Forms are not affected. When the download fails, the last list is kept and everything else keeps working."),
+  P("**Link scanner:** on a test webmail page with four external links, the two phishing links were found and outlined in red."),
+  P("**Security tests:** a request with another website's Origin and a request with a foreign Host header (DNS rebinding) were both rejected (403); an oversized request was rejected (413); a SQL injection attempt in the history search returned nothing. 27 unit tests pass."),
+);
+const imgs2 = [["webapp_scan.png", "Figure 7. Web app: URL scanner with explainable AI", 520], ["webapp_email.png", "Figure 8. Web app: email analyzer", 520], ["popup_v2.png", "Figure 9. Extension popup with explanation, report button and link scanner", 250]];
+for (const [f, cap, w] of imgs2) if (fs.existsSync(shot(f))) children.push(image(shot(f), w), Caption(cap));
+children.push(P("Note: the screenshots were taken during development, when Random Forest was the model in use."));
 
-// 5 Security analysis
+// ---------- 5 ----------
 children.push(
   H1("5. Security Analysis"),
   H2("5.1 Threat model"),
-  P("The attacker publishes a page that imitates a trusted service and wants the victim to type credentials or card details into it. The attacker controls the page content, the URL, and the hosting (a new domain, a compromised old domain, or a free hosting platform). PhishGuard runs in the victim's browser. It sees the page exactly as the victim sees it and must decide before the victim types anything. We assume the victim's computer and browser are not compromised."),
-  H2("5.2 How an attacker could get around PhishGuard"),
-  table([["Evasion technique", "Effect on PhishGuard", "What limits it"],
-    ["Copy the full HTML of the real site (all links, images, copyright, social links)", "Page features look legitimate, so the ML score drops", "Rules still fire on the look-alike domain, a password form posting to another domain, and a new domain. If the form sends data with JavaScript (fetch) instead of a form action, this is not detected (limitation)."],
-    ["Host on an old, compromised domain", "Domain age looks trustworthy", "The model and rules still run; an old domain only limits a model-only verdict to \"suspicious\" instead of \"phishing\"."],
-    ["Host on a popular platform (Google Forms, SharePoint)", "The popular-site list suppresses model-only warnings", "Strong rules still fire. Upload platforms (amazonaws, github.io, web.app …) are excluded from the list. Google Forms phishing remains a known gap."],
-    ["Cloaking: show a harmless page to scanners", "Ineffective", "PhishGuard analyses the page in the user's own browser, and the server never visits the URL."],
-    ["Inject the login form a few seconds after load", "First check sees no form", "The page is checked again as soon as a password field appears."],
-    ["Put the login form in an iframe from another domain", "Form fields are not seen in the top page", "Iframes and hidden iframes are counted, but the iframe content is not analysed (limitation)."],
-    ["Look-alike letters (paypa1, rnicrosoft, Cyrillic letters)", "Detected", "Homoglyph normalisation, edit distance, and the punycode rule."],
-    ["Tune the URL to look benign (.com, HTTPS, short name)", "Lowers the URL score", "The page features and rules still apply; the URL is only part of the decision."],
-    ["Page script removes the banner", "Banner disappears", "The banner is in a closed Shadow DOM, so CSS cannot hide it, but a script could remove the element. The toolbar icon stays red because it is outside the page's reach."]],
-    [2700, 2526, 3800]),
-  Caption("Table 7. Evasion techniques and how far they work"),
+  P("The attacker makes a page that looks like a trusted service and wants the user to type a password or card number into it. The attacker controls the page, the URL and the hosting (a new domain, a hacked old domain, or a free platform). PhishGuard runs in the user's browser and sees the page exactly as the user sees it. We assume the user's computer and browser are not already infected."),
+  H2("5.2 How an attacker could avoid PhishGuard"),
+  table([["Attack", "Effect", "What still protects the user"],
+    ["Copy the full HTML of the real site (all links, images, copyright)", "Page features look normal, so the ML score drops", "Rules still catch a look-alike domain, a password form sending to another site, or a new domain. If the password is sent with JavaScript (fetch) instead of a form, Password Guard does not see it (limitation)."],
+    ["Use an old, hacked domain", "Domain age looks safe", "The model and rules still run. An old domain only stops the model alone from giving \"phishing\"; it can still give \"suspicious\"."],
+    ["Host on a popular platform (Google Forms, OneDrive)", "Could be hidden by the popular-site list", "Abused hosts such as docs.google.com and forms.office.com are excluded from the list. Phishing on other trusted hosts is only caught by strong rules (0.37% of test phishing)."],
+    ["Show a clean page to scanners (cloaking)", "Does not work", "PhishGuard checks the page in the user's own browser, and the server never visits the URL."],
+    ["Add the login form a few seconds after loading", "First check sees no form", "The page is checked again when a password field appears, and Password Guard works on fields added later."],
+    ["Put the login form inside an iframe from another site", "Fields are not seen", "Hidden iframes are counted, but iframe content is not checked (limitation)."],
+    ["Look-alike letters (paypa1, rnicrosoft, Cyrillic)", "Detected", "Look-alike letter replacement, edit distance and the punycode rule."],
+    ["Copy the page but keep the brand's look", "Page features look normal", "The impersonation rules catch a brand name in the title or logo, or the brand's own icon file, on a domain that is not the brand's."],
+    ["Re-use a phishing URL that was already reported", "-", "Caught immediately by the live threat feed."],
+    ["Short or link-shortener URLs", "URL tells little", "bit.ly and similar hosts are not trusted; after the redirect the extension checks the real page."],
+    ["Page script removes the banner", "Banner disappears", "The banner is in a closed Shadow DOM so CSS cannot hide it, but a script could remove it. The toolbar icon stays red because the page cannot change it."]],
+    [2600, 2326, 4100]),
+  Caption("Table 9. Possible attacks against PhishGuard"),
   H2("5.3 Security of PhishGuard itself"),
-  B("**Local only:** the server binds to 127.0.0.1, so it cannot be reached from the network."),
-  B("**Origin check:** requests with a web-page Origin are rejected with 403, so a malicious website cannot use the local API through the victim's browser. JSON requests also trigger a CORS preflight, which the server does not approve."),
-  B("**Input validation:** only http and https URLs up to 4,096 characters are accepted, the request body is limited to 64 KB, and every page feature is converted to a number and clamped to a safe range. A page therefore cannot push extreme values into the model."),
-  B("**No server-side fetching:** the server never downloads the checked URL. This avoids SSRF, never contacts the attacker's server, and is not affected by cloaking."),
-  B("**Availability:** WHOIS lookups run in a thread pool with a 4-second time limit and a 24-hour cache. The extension has a 6-second timeout and an offline rule fallback, so a slow or dead server never leaves the user unprotected."),
-  B("**Privacy:** the `#fragment` is removed from URLs, whitelisted sites are never sent, and checked URLs are not stored on disk."),
-  B("**Safe UI:** all text shown in the banner and popup is escaped or set with `textContent`, so a malicious page title or URL cannot inject script into the extension."),
-  B("**Minimal permissions:** the extension asks only for `storage`, `tabs`, and host access to `127.0.0.1:5000`."),
+  B("**Local only:** the server listens on 127.0.0.1, so it cannot be reached from the network, and browsing data never leaves the computer."),
+  B("**Origin check:** requests coming from normal web pages are rejected (403), so a malicious website cannot use the local API through the user's browser."),
+  B("**Input checks:** only http/https URLs up to 4,096 characters are accepted, requests are limited to 64 KB, and page features are converted to numbers and limited to safe ranges."),
+  B("**No server-side fetching:** the server never opens the checked URL, so there is no SSRF risk and no contact with the attacker."),
+  B("**Availability:** domain-age lookups have a 4-second limit and a 24-hour cache; the extension has a 6-second timeout and offline rules, so a slow or stopped server never leaves the user without protection."),
+  B("**Privacy:** the #fragment is removed from URLs, whitelisted sites are never sent, and the history can be cleared at any time."),
+  B("**Host check (DNS rebinding):** the API only answers to 127.0.0.1 or localhost, so an attacker's domain pointed at 127.0.0.1 cannot read it."),
+  B("**Safe display:** all text shown in the banner, popup and web app is inserted as plain text, so a page title, URL or email cannot inject script. The web app also sends a strict Content-Security-Policy (no inline scripts) and X-Frame-Options."),
+  B("**Database:** history search uses parameterised SQL (no SQL injection); only domains are stored, never full URLs, page content or anything the user typed."),
+  B("**Threat feed display:** phishing URLs from the feed are shown defanged (hxxp, [.]) so they cannot be clicked by mistake."),
+  B("**Minimal permissions:** the extension only asks for storage, tabs and access to 127.0.0.1:5000."),
+  B("**Defense in depth:** the banner warns the user, and Password Guard blocks the password even if the user ignores the banner."),
   H2("5.4 Limitations"),
-  B("The training data has strong biases (Section 3.2). The test-set accuracy of over 99% is optimistic. The real-world tests in Section 4 are the more honest measure."),
-  B("Page features are read from the live DOM by the extension, while PhiUSIIL computed them from raw HTML, so counts can differ slightly on JavaScript-heavy pages."),
-  B("The look-alike list covers 35 brands; a brand that is not on the list is only caught by the other signals."),
-  B("WHOIS data is sometimes hidden or rate-limited, and some country TLDs do not return creation dates."),
-  B("The project is a prototype: Flask's development server is for a single local user, and only Chrome is supported (as stated in the proposal)."),
-  H2("5.5 Lessons learned"),
-  B("A high test score does not mean a good detector. Our first URL model scored 98% F1 on the test set but flagged 98% of real inner pages. Real use must be tested with data from real use."),
-  B("Combining ML with security rules gives explanations the user can understand and covers cases the data never showed."),
-  B("Sharing one feature-extraction module between training and the live server, and checking that the JavaScript and Python versions agree, avoids silent train/serve differences."),
-  B("False positives matter as much as detection: every design decision was checked against the Tranco and inner-page false-alarm tests."),
+  B("The dataset has biases (Section 3.2), so the test accuracy of over 99% is higher than the real-world accuracy. The real-website tests in Section 4 are more realistic."),
+  B("The extension reads the live page, while PhiUSIIL used the raw HTML, so some counts can be slightly different on pages that use a lot of JavaScript."),
+  B("The look-alike check covers 35 brands."),
+  B("Domain age is sometimes hidden or not available for some country domains."),
+  B("Only the main page is checked, not iframes, and passwords sent with JavaScript instead of a form are not blocked."),
+  B("This is a prototype: the server is for one local user and only Chrome is supported."),
+  H2("5.5 What we learned"),
+  B("A high test score does not mean a good detector. Our first URL model scored 0.98 F1 but flagged 98% of real pages."),
+  B("Choosing the model on the test set is a mistake; we used cross-validation for selection and kept the test set only for reporting."),
+  B("Combining ML with security rules gives reasons that users can understand and covers cases that the data does not show."),
+  B("False alarms matter as much as detection. Every change was checked against the Tranco and inner-page tests."),
 );
 
-// 6 Changes from proposal
+// ---------- 6 ----------
 children.push(
   H1("6. Changes from the Proposal"),
   table([["Proposal", "Final project", "Reason"],
-    ["URL features: length, '@', subdomains, HTTPS, suspicious words …", "The model uses registered-domain features; length, '@', subdomains and words are rules", "Dataset bias (Section 3.2a)"],
-    ["Tranco list used for testing", "Also used as a popular-site reputation list (top 10k)", "Platform-hosted phishing biases the model against big sites (Section 3.2c); testing uses sites outside the list"],
-    ["—", "Popup \"check a link before opening it\"", "Lets the user check a link without visiting it; useful for the demo"],
-    ["—", "Re-check when a password field appears", "Phishing kits often add the form after the page loads"]], [2800, 3226, 3000]),
-  Caption("Table 8. Differences from the proposal"),
+    ["URL features: length, '@', subdomains, HTTPS, suspicious words", "The model uses registered-domain features; length, '@', subdomains and words are rules", "Dataset bias (Section 3.2a)"],
+    ["Tranco list for testing", "Also used as a popular-site list (top 10k), without abused platforms and hosts", "Phishing on big platforms (Section 3.2c); testing uses sites outside the list"],
+    ["Warning banner", "Banner + Password Guard", "The banner only warns; Password Guard stops the password from being sent"],
+    ["-", "Link checker in the popup, server dashboard", "Check a link without opening it; show results in the demo"],
+    ["WHOIS domain age", "RDAP over HTTPS first, WHOIS as fallback", "WHOIS (port 43) is often blocked on networks"],
+    ["-", "Web app with 9 pages, explainable AI, brand impersonation rules, OpenPhish threat feed, email analyzer, QR scanner, history and analytics, link scanner", "Make the system more complete and closer to real security products"]], [2800, 3226, 3000]),
+  Caption("Table 10. Differences from the proposal"),
 );
 
-// 7 How to run
+// ---------- 7 ----------
 children.push(
   H1("7. How to Run"),
-  P("Full instructions are in `README.md`. In short (Windows, Python 3.10 or newer):"),
+  P("Full steps are in README.md. In short (Windows, Python 3.10 or newer):"),
   N("`python -m venv venv`, then `venv\\Scripts\\activate`, then `pip install -r requirements.txt`", "run"),
   N("Put `PhiUSIIL_Phishing_URL_Dataset.csv` and Tranco `top-1m.csv` in the `data/` folder", "run"),
-  N("`python ml/train.py` and `python ml/build_allowlist.py` (about 5–10 minutes, CPU only)", "run"),
-  N("`python server/app.py` (keep this terminal open)", "run"),
-  N("In Chrome, open `chrome://extensions`, turn on Developer mode, click Load unpacked, and select the `extension` folder", "run"),
-  N("To test, open `http://127.0.0.1:5000/demo/fake-login.html`", "run"),
+  N("`python ml/train.py` and `python ml/build_allowlist.py`", "run"),
+  N("`python server/app.py` (keep the terminal open)", "run"),
+  N("In Chrome, open `chrome://extensions`, turn on Developer mode, click Load unpacked and select the `extension` folder", "run"),
+  N("Open `http://127.0.0.1:5000/demo/fake-login.html` to test, and `http://127.0.0.1:5000` for the dashboard", "run"),
 );
 
-// 8 Contributions
+// ---------- 8 ----------
 children.push(
   H1("8. Team Contributions"),
-  P("**Aima Aftab (23L-0536) — Chrome extension:** page feature extraction (`content.js`), warning banner, background worker with caching, whitelist and icon states, the JavaScript offline rule engine and its parity check with Python, popup with link checker, icons, demo pages, and end-to-end testing in Chrome."),
-  P("**Areej Hafeez (23L-0983) — ML and server:** dataset preparation and the bias analysis, shared feature extraction, training and comparison of LR / RF / XGBoost with cross-validation, the Flask API and its input security, the detector's decision logic, WHOIS caching, look-alike detection, the popular-site list, and the Tranco and inner-page evaluations."),
-  P("Both members wrote the documentation, the security analysis and the presentation, and reviewed each other's code. Signed individual statements are in `docs/CONTRIBUTIONS.md`."),
+  P("**Overall contribution: Areej Hafeez 65%, Aima Aftab 35%.**"),
+  P("**Aima Aftab (23L-0536) - 35%:** Chrome extension (page feature extraction, warning banner, background worker, whitelist and icon states, offline rules and their check against Python, popup with link checker, icons, demo page), the QR code scanner, the email analyzer, and the history and analytics (SQLite storage and the History and Analytics pages)."),
+  P("**Areej Hafeez (23L-0983) - 65%:** dataset preparation and bias analysis, feature extraction, training and comparison of the three models, the Flask API and its security, the decision logic, domain age (RDAP/WHOIS), look-alike and brand impersonation rules, the popular-site list, Password Guard, the web app, explainable AI, the threat feed, the extension link scanner and popup upgrades, and the evaluations."),
+  P("Both members wrote the documentation and the security analysis, prepared the presentation, and reviewed each other's code. Signed statements are in docs/CONTRIBUTIONS.md."),
 );
 
-// References
+// ---------- references ----------
 children.push(
   H1("References"),
-  P("[1] Prasad, A., & Chandra, S. (2023). PhiUSIIL Phishing URL Dataset. UCI Machine Learning Repository / Mendeley Data. https://doi.org/10.17632/shwpxscxy2.2"),
-  P("[2] Prasad, A., & Chandra, S. (2023). PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning. Computers & Security, 103545. https://doi.org/10.1016/j.cose.2023.103545"),
+  P("[1] Prasad, A., & Chandra, S. (2023). PhiUSIIL Phishing URL Dataset. UCI Machine Learning Repository. https://doi.org/10.17632/shwpxscxy2.2"),
+  P("[2] Prasad, A., & Chandra, S. (2023). PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning. Computers & Security, 103545."),
   P("[3] Le Pochat, V., et al. (2019). Tranco: A Research-Oriented Top Sites Ranking Hardened Against Manipulation. NDSS 2019. https://tranco-list.eu/"),
-  P("[4] Google. Chrome Extensions — Manifest V3 documentation. https://developer.chrome.com/docs/extensions"),
-  P("[5] Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. JMLR 12, 2825–2830."),
+  P("[4] Google. Chrome Extensions - Manifest V3 documentation. https://developer.chrome.com/docs/extensions"),
+  P("[5] ICANN. Registration Data Access Protocol (RDAP). https://www.icann.org/rdap"),
 );
 
 const doc = new Document({
